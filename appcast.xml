@@ -3,6 +3,422 @@
     <channel>
         <title>Kento</title>
         <item>
+            <title>1.0.28</title>
+            <pubDate>Wed, 16 Dec 2026 08:30:13 -0800</pubDate>
+            <sparkle:version>15971</sparkle:version>
+            <sparkle:shortVersionString>1.0.28</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<!doctype html><html><head><meta charset="utf-8"><style>body{font:13px -apple-system,sans-serif;line-height:1.5}h2{font-size:16px}h3{font-size:14px}summary{cursor:pointer}details{margin:16px 0}li{margin:4px 0}</style></head><body>
+<h2>1.0.28 (build 15971) &nbsp; Dec 16, 2026 &nbsp; This version</h2><p>Faster edits, more of the graph on the GPU, kept results on 16 GB Macs, a fixed Isolate and MatchGrade's Look.</p>
+<p><b>After updating, Isolate needs one press of Install.</b> SAM 3.1 installs from before this release lack the text tokenizer Find needs, so the tracker reads as not installed. Install checks the model files you have rather than downloading them again.</p>
+<h3>Speed</h3>
+<ul>
+<li>Edits are about four times faster: from a knob change to the new picture on BOU_040, 466 ms in 1.0.27 and 103 ms now. Kento works out again only what the edit changed, and the Viewer, its bars and the Node Graph refresh once per edit.</li>
+<li>Movie Reads go straight from the decoder to the GPU. A UHD H.264 Read's first frame takes 0.18 s instead of 0.44 s on a Mac Studio, the next frames 22 to 32% less time, ProRes 14 to 16% less, with less memory used.</li>
+<li>Perspective Transforms (corner pins) run on the GPU, small minified pins with heavy motion blur included, and match the CPU to the bit.</li>
+<li>Fixed: SST MM1_050's Write hung at 0% CPU on a frame with many GPU steps. Large frames no longer wait on themselves.</li>
+</ul>
+<h3>16 GB Macs</h3>
+<ul>
+<li>Results near the Viewer are kept at the Viewer's size in a share of their own, so stepping back to a frame or toggling a branch doesn't work it out again.</li>
+<li>Working resolution's While you work starts at Auto on Macs with 16 GB or less (Full on larger Macs; a choice you saved still wins). Auto works at Full from 100% in, on the part of the frame in the Viewer.</li>
+<li>Fixed: a "to box" Reformat drew the picture in a corner of a full-size frame when the Viewer worked below Full.</li>
+</ul>
+<h3>Isolate</h3>
+<ul>
+<li>Fixed: Find found nothing, whatever the words.</li>
+<li>Point mattes are cleaner: SAM's own decision with a one-pixel anti-aliased edge, no specks or pinholes, and one-frame flips settled against the frames either side, so tracks are steadier.</li>
+<li>RGBA pack for grading: Out &gt; as &gt; RGBA pack puts up to three parts in R, G and B and their union in A, exclusive so the parts add up with no gaps, for a matte file Resolve, Baselight or Flame can split into keys.</li>
+<li>Presets: one click sets a recipe for a common job (each part's words, their order and channels, the Out and Edge settings) and runs Find. Save Preset keeps your own.</li>
+</ul>
+<h3>Matte Refine</h3>
+<ul>
+<li>LTX Alpha Gen, Lightricks' video matting model, as a learned model: no rough matte needed; it picks the main subject and gives its alpha, hair, fur, smoke and sheer cloth included. It runs on Macs with 32 GB or more, takes minutes a window, and needs a Hugging Face read token and the model pages' terms accepted (Install's buttons open them).</li>
+</ul>
+<h3>MatchGrade</h3>
+<ul>
+<li>Look: with Match Different Clip, a mode row chooses Match, Look or Tone Only. Look carries the target grade's intent onto a shot with different content as named traits under one strength, in three versions to pick from; a readout says how much the shots share and suggests a mode.</li>
+<li>Reframe works across shots of different formats (a 4448-wide plate cut to a 3840-wide one, a UHD crop on one shot and a 9:16 crop on the next).</li>
+<li>The CDL power is found between its steps, so 0.83 is found as 0.83, and a power stopped at its limit is named in the Analyze line.</li>
+<li>A saved LUT is found without the sidecar folder, and the inputs row names the real inputs.</li>
+</ul>
+<h3>Manual</h3>
+<ul>
+<li>Fixed: Help's search finds every node's controls again.</li>
+</ul>
+<h2>Earlier updates</h2>
+<details><summary>1.0.27 (build 13740) &nbsp; Dec 13, 2026</summary><p>A day after 1.0.26: the memory fix for 16 GB Macs, one button for every long job, and MatchGrade's panel laid out in the order you work.</p>
+<h3>Memory</h3>
+<ul>
+<li>Fixed: Kento no longer holds on to GPU memory after each frame. On a 16 GB Mac mini the GPU memory held at rest went from about 3 GB to 0.4 GB, as in 1.0.22, and Kento's whole footprint after a show comp from 11.3 to 8.6 GB. Large Macs gain too: on a 96 GB Mac a long session had been holding up to 52 GB this way.</li>
+</ul>
+<h3>Action buttons</h3>
+<ul>
+<li>Every node's long job (Analyze, Track, Solve, Cache, Prerender, Bake, Render, Measure, Train, Generate depth), on about 25 nodes, has one button whose color says where it stands: blue when it hasn't run or is stale, amber with Cancel while it runs, green when done and current, red when it failed or needs a look, gray when it can't run yet.</li>
+<li>Stale means a setting the job reads, or an input's picture over the frames it read, changed since it ran, and the line after the button says what changed. View, mix and mask settings never make a job stale.</li>
+<li>Click a red line for a card with the reason and the fix as its first button.</li>
+</ul>
+<h3>MatchGrade</h3>
+<ul>
+<li>The panel is in sections, in the order you work: Inputs, Analyze, Model, Over time, Repair and pins, Output and Grade file. A folded section says on one line what is set. Simple hides the fine-tuning rows; All controls shows them.</li>
+<li>The inputs row says what is matched to what, and Swap swaps source and target, mattes too, in one Undo.</li>
+<li>Renamed: output is view, mask is matte, softness (of the discs) is disc softness, repair is strength, and apply to matte and apply to mask are one switch, limit to matte.</li>
+<li>Reframed shots: when the target is a crop or a pan and scan of the source, Reframe finds where it sits, shot by shot, fits the grade on the overlap and applies it over the whole frame. Windows and vignettes found in the overlap carry past the crop, and the reframe row's eye draws them in the Viewer.</li>
+<li>Export Per Shot: a .kgx or .cube for each shot of a clip analyzed by shot, with an EDL of the shot ranges and, for a CDL fit, a .cdl per shot. A Local fit's per-shot LUT says how far it differs from the Local grade.</li>
+</ul>
+<h3>OpenFX plugins</h3>
+<ul>
+<li>A plugin's node has an input for every picture the plugin takes (a target, a mask), not only its source, and an unwired mask no longer blanks the result.</li>
+<li>The MatchGrade, Furea and Aji plugins made for Resolve are no longer listed beside Kento's own nodes of the same name. A comp that holds one still opens, and the plugin mark on its node offers to replace it with Kento's node, wires and all, in one Undo.</li>
+</ul>
+<h3>Node Graph</h3>
+<ul>
+<li>The Classic Node Graph keeps its placement, wiring, backdrops and menus to the nodes shown, respects locked positions and backdrop bounds when it places nodes, and keeps everything with its own comp when two comps are open.</li>
+<li>Kento's own MatchGrade takes a wire dropped on its body as the target, in both graphs.</li>
+</ul></details>
+<details><summary>1.0.26 (build 12771) &nbsp; Dec 12, 2026</summary><p>Eleven days of work since 1.0.25, most of it spent on the show comps we use every day: they open with the interface live, frames reach the Viewer sooner, and the Node Graph is the new native one.</p>
+<h3>Opening big comps</h3>
+<ul>
+<li>A large comp opens with the interface live. The window is built in turns, and the Node Graph's wires are routed after it shows, so the window no longer holds for two seconds after the comp loads.</li>
+<li>A comp with cold plates shows its first frame without freezing the interface. The picture's header and the Viewer's corner note are worked out in the background, and the chip reads Reading plates, then Rendering. On a show comp the longest hold went from about 10 seconds to between 1.5 and 3.7.</li>
+<li>Large Nuke scripts import with the interface live, in a progress window with Cancel. An 809-node script that took over eight minutes now takes a few seconds.</li>
+<li>Saved layouts that name a panel Kento doesn't have open with the default workspace instead of empty placeholders.</li>
+</ul>
+<h3>The Viewer</h3>
+<ul>
+<li>A new frame reaches the Viewer faster: on a 4.4K show comp, from 4.4 to 2.8 seconds. Reading ahead waits for the Viewer's own draw, and each frame is worked out once.</li>
+<li>Memory: the engine's kept pages now follow Preferences &gt; Performance's image cache, instead of a quarter of the machine's memory. On a 96 GB Mac our heaviest show comp holds about 4 to 5 GB less.</li>
+<li>The render engine's frame goes to the Metal Viewer on the GPU, with no copy: the A side, the wipe's B side, other layers, and the data views (depth, motion, normals, position, IDs), which Metal now draws too. Zoomed in, only the region on screen is worked out.</li>
+<li>Direct play: an untouched movie or image sequence plays straight from the file, as an editing program does, including single-channel, cropped and overscan EXRs and the dissolves between clips. A frame that isn't decoded in time is skipped to keep the clock. The chip says Direct.</li>
+<li>Playback no longer repaints the panels under the Viewer every frame, and the navigator and Scopes hold their pictures while playing.</li>
+<li>Viewer &gt; Downscale is now Viewer &gt; Resolution, and 2D | 3D sits in one place at the right of the tab row in both modes.</li>
+<li>Long jobs show their frames in the Viewer: Analyze, Track all passes, Prerender, Cache, CurveTool, Roto Analyze, Bake and Bake Corners move the playhead to the frame being worked on, with the progress line and Cancel. CurveTool, Roto Analyze, Bake, Bake Corners and CameraTracker's Solve and Refine now run in the background.</li>
+</ul>
+<h3>MatchGrade</h3>
+<ul>
+<li>Local mode: a grade fitted zone by zone across the frame, on the CPU and the GPU, with a Zones view that draws the layout the controls give.</li>
+<li>Cell repair finds a zone whose grade breaks from its neighbors and repairs it. Keep and Repair pins overrule it where you know better.</li>
+<li>Matte inputs: source and target mattes, each from a channel chosen on the panel, limit Analyze to what matters.</li>
+<li>Cut-aware: Analyze Range has Whole Clip, by shot, Whole Clip, one shot, and Current Frame. Line-Up checks that the source's cuts land on the target's (Check Cuts, Use Source's Cuts) and says how many line up. Once a clip is analyzed, a shots strip shows each shot and its fit.</li>
+<li>Kento Grade Exchange (.kgx): Import Grade and Export Grade on the panel. Export writes the next free version for the shot, beside the .cube if you want it. Import lists this shot's grades first, shows where each came from, and offers to convert a grade from another working space. One Undo takes it back.</li>
+<li>Fitted LUTs are kept beside the saved comp.</li>
+</ul>
+<h3>The Node Graph</h3>
+<ul>
+<li>The native Node Graph is the default, drawn by Metal on the Mac. Pans and zooms move only the GPU's camera, and it presents on the display's refresh. The graph switch in the toolbar, or Settings &gt; Node Graph &gt; Native Node Graph, goes back to the Classic Node Graph for this release.</li>
+<li>Arrange menu in the toolbar: Tidy selection (L), Arrange as a tree (Shift+L), Align and distribute, Stack in a column, and the wire styles.</li>
+<li>Sockets stay their normal size at any wire thickness, and a wired input is the wire's own end. A Viewer shows its wired inputs and one free one. Dropping a wire on a Viewer's name opens a short list of its inputs.</li>
+<li>Paste a file path, or files copied in the Finder, onto the Node Graph to make Reads.</li>
+<li>Double-click a node to bring Properties to the front; Cmd+double-click floats it.</li>
+<li>Hundreds of fixes from the switch-over: Tab placement after a pan and zoom, Find and its highlights, folded inputs, backdrops, sticky notes, Groups, tooltips, locks, Delete and Cut keeping locked inputs, and menus and edits that stay with their own comp when two comps are open.</li>
+</ul>
+<h3>Tracking</h3>
+<ul>
+<li>Track repair: Kento finds the spans of a track it doesn't trust (low confidence, or a jump away and back) and fills them from the tracks around it. CoTracker3, from the Models folder, can guide the repair, and Kento's own tracker lands it.</li>
+<li>Tracker: the Viewer bar's tolerance field sticks (it snapped back to 85), and a track shows its whole path through every key, not only its last eight frames.</li>
+<li>CameraTracker's automatic Blender solve tries the best three starts and keeps the lowest error, so its results no longer jump between runs.</li>
+<li>Roto tracking explains why a picked point failed, and respects the locks of the layers around it.</li>
+</ul>
+<h3>Color</h3>
+<ul>
+<li>Comp setup: one menu (Automatic, ACEScg, sRGB, Rec.709) sets the working space, the view and how files are read and written, by convention. Automatic, the default for new comps, follows the first Read and a single Output menu (SDR Rec.709 or sRGB, HDR Rec.2100 PQ or HLG); later Reads never move it.</li>
+<li>Color from footage: Use the footage's color on the Project tab says what it will set before it sets it, with Undo.</li>
+<li>Identify color space ("What color space is this?"): one panel with the answer, how sure it is, and the evidence (tags, camera fields, encoder, name, the pixels), with a wipe against the candidate.</li>
+<li>The comp's display / view is a menu of the config's displays and views, not a text box.</li>
+<li>An EXR Write is never offered Match Viewer, so it can't bake a display and view by mistake.</li>
+</ul>
+<h3>GPU</h3>
+<ul>
+<li>Frames stay on the GPU from node to node: a chain of GPU nodes runs as one pass, and plumbing (Shuffle, Copy, Remove, Crop and the like) passes frames through without a copy.</li>
+<li>Now on the GPU in those runs: STMap and IDistort (with the CPU's exact numbers), small blurs and padding copies, Median, Convolve, Disc, OCIO transforms, color kernels and lookup tables, Merge operations, Roto shapes and Paint dabs, LensMap, DirBlur, FrameSum and the deep nodes. Keeping the small blurs on the GPU took a 4.4K show comp's frame from 1.86 to 1.64 seconds.</li>
+</ul>
+<h3>Also new</h3>
+<ul>
+<li>Paint: a Remove brush that fills what you paint over from the picture around it, and keeps the fill beside the comp until what's under it changes.</li>
+<li>Temporal is now two panels, Edit and Dope Sheet. The Dope Sheet has filters and two-way time links.</li>
+<li>Media is its own panel that floats, docks and tabs anywhere, with Live inputs, Read nodes, Unused Reads, Comp bins and Unrendered. A comp's outputs drag onto Cut tracks and play live as clips.</li>
+<li>Depth: Depth Pro and Depth Pro 2 run inside Kento, and every depth node offers the same choice of model. DepthGenerator's edges are Off or Refine.</li>
+<li>Settings &gt; AI and MCP &gt; Models folder lists every downloaded model with its size, the nodes that use it and when it was last used, and removes what you don't need, with Undo.</li>
+<li>The 3D render node is now SceneRender.</li>
+<li>A Read with a shot camera record beside it offers that camera to Aji.</li>
+<li>FrequencySplit, with a guided Surface and its matching outputs. Reconcile3D has motion blur and shutter controls.</li>
+<li>Every file window has a path field along the bottom, and the column view's columns resize.</li>
+<li>A Write's Render says why it stopped, in one line, with a fix.</li>
+<li>Recover autosave lists saved comps' autosaves, and the status line says when autosave is off.</li>
+<li>Saku 0.3.0, with model menus from Saku.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Crashes: switching workspaces, closing a comp window and then restyling, docked tabs after a rename, the color picker after its Viewer closed, a Write rendered by the engine with no script, and a Group toolbar sequence.</li>
+<li>Reset all in Properties no longer moves the node to the corner of the Node Graph.</li>
+<li>TimeOffset's offset, and 30 other frame values, scrub and step by arrow in whole frames.</li>
+<li>ProofSheet labels name the source file, not a decoded frame.</li>
+<li>A movie read in two places at once no longer stalls playback, a movie decodes each frame once and in order, and movie takes hold far less memory.</li>
+<li>Kento no longer slows down as more panels are opened.</li>
+<li>Render jobs and Paint, Furea and Isolate settings keep $, # and ~ in paths and names.</li>
+<li>Movies keep their color when the config path uses KENTO_OCIO.</li>
+</ul>
+<h3>Known issues</h3>
+<ul>
+<li>Kento uses more memory on 16 GB Macs than in 1.0.22; a fix is coming.</li>
+</ul></details>
+<details><summary>1.0.25 (build 8382) &nbsp; Dec 1, 2026</summary><h3>New</h3>
+<ul>
+<li>The color picker has views, chosen from the menu by its name: Square, Wheel, RGB (a painted track for each channel, 1 at the middle), HSV, TMI (Temperature and Magenta, to warm or cool a light without changing its brightness) and Kelvin (a light's color from 1000 to 12000 K, with Candle, Tungsten, Daylight and Shade). It opens in the view you used last. Under every view, a Luminance row scales the color brighter or darker on a scale in stops from 0.001 to 64, keeping its hue and saturation, so smoke, fire and lights go past 1, and an Intensity row beside it resets to 1. The square and the wheel show the color without its brightness, so a dark scene-linear color shows its hue instead of sitting in the black. Every track resets to its default with a double-click or from its right-click menu.</li>
+<li>PlateAlign has a 2D mode: it places a plate in a reference movie from the two pictures (position and scale), with no camera. The Simple guide holds the mode menu, 2D opens on its own page, frames are read when they are needed, and a refusal says what to change. The Remote control (MCP) can run it: platealign.align2D solves, waits and answers with the move and the error, and platealign.bake2D bakes it.</li>
+<li>A Write's panel has a Render button. It puts the Write at the top of the Render Queue and starts it in the background; while it waits or renders the button reads Stop, and a line under it follows the job. When it can't render, a card by the button says why. Movie Writes (QuickTime, with ProRes, H.264 and HEVC) now write every frame, in order, into one file, at the comp's frame rate.</li>
+<li>HeatHaze: each preset sets its own pre-roll (48 frames for Desert distance up to 240 for Smolder), so the first frame already looks like the middle of the shot. A Start row sits under the mode and on Simple's Play step. The panel is in sections (Sources, Flow, Look, Bounds, Depth), and the light has an intensity in stops and a color.</li>
+<li>Furea: every element row can be keyed, so the lens elements animate. The Horizontal streak's long rays, ring ghost and pills each have an amount row, and its glow intensity at 0 takes the whole glow away. A fast zoom keeps every ghost, so a zoom lens's wide end no longer pops. "From the lens" is now Character, "Blocked by" is Occlusion, and the Character switches say when they change nothing for the chosen lens.</li>
+<li>Aji: Fast quality skips the softness gather, acutance, projection dirt and the grain kernel, about three times faster on looks with softness; Full is unchanged. Each lens trait's slider now ends where the trait stops growing. A new probe lens, the Laowa Macro Probe 24mm f/14.</li>
+<li>File &gt; Comp settings... opens the Project panel in Properties. The Viewer's palette keeps its One column choice.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>RotoPaint's Clone, Reveal and Heal take the picture from where the source crosshair shows. A stroke painted in the Viewer read the source on the opposite side of the brush, so over a title card it laid streaks of the text instead of the plate. Strokes painted before this version keep the source they were drawn with; set their offset again in the stroke's settings to move it.</li>
+<li>Kento's app menu (About, Settings, Quit) works from the splash instead of staying grayed for a long while after launch, and Cmd-Q works then. Startup is about 7 seconds shorter.</li>
+<li>The color picker's space menu is a short list (the working space, the display, Linear Rec.709, the compositing log, ACES2065-1 in an ACES comp), with More... for every space of the config by family, instead of listing them all.</li>
+<li>The color picker shows a picture's colors through the comp's own display and view (it had fallen back to plain sRGB), and its color space menu converts the RGB and HSV values into the space chosen (they had stayed the working space's numbers). Interface colors (backdrops, preferences) stay plain sRGB on the classic square, as their swatches show them.</li>
+<li>Color swatches and painted tracks in Properties, and the Viewer's loupe, show colors through the comp's display and view; they had fallen back to plain sRGB.</li>
+<li>Kento's update cache goes to a vegas4TB drive only where it is plugged in, and downloaded updates unpack on the Mac's own disk.</li>
+</ul></details>
+<details><summary>1.0.24 (build 8283) &nbsp; Nov 30, 2026</summary><h3>New</h3>
+<ul>
+<li>Aji's looks: 25 new looks named by situation (Day, Night, Interior, Portrait, Format, Period and Genre), each with a one-line tip, after the ten looks you know, which keep their places and render as before. The panel groups them under folding headings, with only the picked look's group open, a pictures or list toggle, and None on the look row; the whole Looks section folds to its one row from the chevron. Glow, halation and diffusion are restrained across every look, so only the looks meant to glow (golden hour, heavy mist, eighties glow) do. Picking a look after another leaves nothing of the first behind, and is one Undo.</li>
+<li>Aji's lens menus mark each lens not traced from its own optical design with an asterisk (a work-alike, traced from a stand-in of its era or modeled on its published character); its tip says which. The 22 traced lenses and the reference lens, Clean modern prime, are unmarked. The same marks are in Furea's cinema lens picker. Comps keep their lens.</li>
+<li>Aji's Bokeh section reads as a camera panel does: Depth of field first, then camera, aperture, character and lens behavior, each folding to one line that says what it is set to (lens behavior starts folded). Depth of field is Artistic or Physical. Physical blurs as a real lens does from focal length, T-stop, focus distance and sensor width (a 3D camera's film back, an anamorphic's desqueezed width), read from a linked camera or the plate's metadata, with each traced lens's field curvature and focus breathing, and the lens's character following the camera's focal length (a "scaled from" line names the design it comes from). Physical's bokeh comes from the lens's traced spherical aberration (the Sph Ab row), differs in front of and behind focus, and layers a blurred foreground over a sharp background without halos; its brightest small lights scatter into clean discs. Bokeh Noise, Noise Scale and Onion Rings work in both Artistic and Physical (at 0, Artistic is unchanged). The camera menu says what each source gives before you pick it; a linked camera's numbers read back with the link mark; Pick draws a crosshair with the depth under it, and with a camera linked takes only focus distance off it, with a link mark to put it back on the camera's focus. A keyed focus distance is Manual, and Pick keys it. A depth pass whose only channel has another name (Blender's Z) is read.</li>
+<li>Furea is out of beta, with a new panel. Start from shows your own frame through each starter flare, four across, with None (the plate untouched) first and chips for Daylight, Night, Anamorphic, Vintage, Yours and Studio; once you change the flare the pictures fold to one line saying what changed, and they wait while playing. The lens picker lists cinema lenses first, the same lenses as Aji's menu plus zooms typed from their patents, each saying how its ghosts are made (traced from its patent, from a stand-in, or modeled). A zoom is one lens with a keyable Focal Length row through its whole range, and its ghosts follow smoothly as it zooms. With a cinema lens, Whole flare's from the lens rows take its ghosts, iris star, streak, glow and coating, each switchable, each from that lens or another, with an amount; switching a part off puts the flare's own back, and Lens defaults puts them all back. Under an Aji that has a lens, Furea offers that lens once. Add element opens a library of every element's looks, each drawn by Furea, searchable, with this lens's looks first; click to add one, or drag it onto the stack. The stack shows each element drawn. Output and Quality are their own sections, and the Viewer names the light and every element's mark. Comps made before keep the flare they had, exactly.</li>
+<li>HeatHaze makes smoke. Its second mode is now called Steam or smoke (comps made before load as they were), and four new presets are named by situation: Chimney smoke, Smoke column, Smolder and Exhaust smoke. Presets now set the steam's color too: the smoke ones are grays and browns, and the steam presets put the light gray back. It is a 2D simulation, right for background and midground smoke and chimneys, not for a column close to the camera.</li>
+<li>HeatHaze's smoke is lit. In Steam or smoke mode, Look has a light (a direction dial like the wind's, and an elevation), a shadow (how much the smoke shades itself away from the light, with a tint for the shade) and wisps (detail finer than the simulation's grid, carried by the flow, with their size in pixels). Flow has a weight: 0 is neutral, above 0 sinks (steam's own is 1, and heavier lets dust and ash settle), below 0 rises. A new preset, Dust drift, carries warm dust sideways and lets it settle. The smoke presets now set a light, a shadow and wisps; comps made before keep their pixels exactly.</li>
+<li>Machine learning models: Analyze (it was Work out the shot) runs a model over the shot into Kento's cache, and a new Prerender row in the Inference panel writes the result over the comp's range to files and reads them back. Results are kept between sessions by the picture going in, so reopening a comp tomorrow reads them instead of running the model again. Big frames run at the model's own size and are scaled back by default: depth and matte models are many times faster on 4K and larger plates, with no seams or disagreement between tiles. The tile size is a menu, for models that suit tiles.</li>
+<li>Match Grade: Auto-analyze Per Frame fits each current source and target frame pair as you move through the shot, leaving the stored grade alone; Match Different Clip fits power as well as slope and offset, from each channel's tones. Create LUT has a Smoothness slider under Table, from 0.001 to 1 (0.05 by default), with two gray ramps showing the fit at 0.001 and at your value; after writing, the check names the steps in the ramp when the fit follows noise.</li>
+<li>Library: favorites, bins and smart groups; a list or thumbnails with a size slider; sorting by Newest, Name or Kind; and chips for Setups, Elements and References. A details column shows an item's preview, facts, tags, bins, Versions and where it is used. Add folder... makes a subfolder where you are, and folders you had open come back after browsing subfolders. Import setup file... receives a shared setup in one popover, where you review its author, note, inputs and every file before anything is added.</li>
+<li>Text Design: layouts of separate text blocks at nine places on the frame, from a gallery (Dailies burn-in, Client slate, Tech QC and the title situations); hover to preview, click to use, Save this layout to keep your own. The Viewer's output menu has Burn-in with the same layouts, labeling each frame sent to a display with that frame's own metadata.</li>
+<li>Camera: Camera Properties holds the phone live link (Live link, Start listening, Copy address for the phone), with Transform and Lens folding to lines that show the camera's values. A Camera or Axis read from an Alembic, FBX or .chan file follows later saves of that file, each update one Undo.</li>
+<li>ModelBuilder: draw a Card or a Box in the source Viewer, adjust its corners and Create; rename, duplicate, hide, delete or move objects from the Objects list; move selected vertices by position, rotation and scale, or flatten them onto their best-fit plane. Locked frame holds the source picture and its projector together.</li>
+<li>3D: ReadGeo brings in materials and lights from FBX and USD files; WriteGeo writes point clouds, lights and materials to USD. Blender renders return depth and every enabled pass and AOV in one multilayer EXR, and Add to queue renders a whole frame range as one Render Queue job.</li>
+<li>Card2: key the lattice shape over the shot with the diamond beside the modes; shapes blend between keys.</li>
+<li>Directional Blur: Pixel Aspect for anamorphic and other non-square pixels, and a Holdout Channel that keeps chosen pixels out of a zoom blur. VectorBlur2 reads premultiplied motion vectors.</li>
+<li>PixelKernel library: PixelRepeat (bright pixels pulled into streaks), Demosaic, Normal Ray Reflect, forward and inverse DCT, signed distance fields from alpha, and Facetizator (colors averaged inside regions). The Tetrahedral color kernel takes RGB.</li>
+<li>Prerender: the studio's providers (Render on, Create Write, Create Read, Read back) are set once in Settings > Preferences > Shot and studio, and the Render row is simpler.</li>
+<li>Roto: when following a track, mesh tracking or plane tracking finds nothing, a card says why and how to go on, and the shape's earlier keys and links stay.</li>
+<li>Remote control: a guide tool gives an assistant driving Kento the guide to Aji, Furea, HeatHaze, Kiri, PlateAlign, Projection and Kento's other own tools before it sets them up, with each node's controls read live. Node Help, saved face review and ModelBuilder edits are reachable too.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Playback: a Viewer showing Aji stays in Kento's own render engine, so a 1080 ProRes plate with Aji plays at about 22 fps instead of 1 to 2. With a panel open, the Viewer no longer repaints without end and rows no longer restyle every frame, and Aji's look tiles wait while playing (they were also upside down).</li>
+<li>Playback: the playback cache turns each frame into the Viewer's picture on the GPU (the display transform, solo, exposure and the step to 8 bit), and on the CPU where the GPU can't match it (the Viewer's gamma other than 1, a session CDL). On a Mac mini that step takes about 4 ms a 1080 frame instead of 26, and 14 ms a UHD frame instead of 106. Held frames are shown on the GPU directly, and ACES 2.0 runs on the GPU.</li>
+<li>Playback: uncached frames are made faster. On a Mac mini, a 4.4K EXR plate plays at about 6.5 fps uncached (it was 1.3), and UHD ProRes a little faster. At Half, playback takes the engine's whole frame instead of tiles, and a frame already held is found without rendering it again. H.264 and HEVC movies read faster.</li>
+<li>Rendering: a 4K batch no longer renders its first frame three times. The CPU or GPU choice is remembered for each Mac, version of Kento, picture size and comp, so later batches start on the remembered path with no measuring frames, and a first batch measures with one frame, not two.</li>
+<li>Rendering: a movie Write whose encoder stalls no longer hangs the render, and movies already finished are kept.</li>
+<li>Aji: purple fringing beside highlights is bounded and turns white as it grows, instead of hard magenta. Stock Default grain is as grainy as the stock, has no repeating pattern at UHD and 8K, and no longer speckles in the dark; nothing goes below black in a display encoding. New Aji nodes get these; comps made before render as they did.</li>
+<li>Aji's lens center, vignette ring, lens map and Pick focus didn't show in the Viewer; they do now.</li>
+<li>Furea: a new Furea's traced ghosts no longer clip into a second sun far from their light. Each ghost's edge softens with its size, with no stair steps, the big colored washes are fainter, small ghosts carry the light real flare photographs show, and a ghost no longer flashes for a frame or changes shape as its light moves. Comps made before keep the flare they had, exactly.</li>
+<li>HeatHaze: the emitters you draw are kept in a .ko.</li>
+<li>Roto and RotoPaint respect locks everywhere: a locked shape, point, layer or the Root can't be moved, scaled, keyed, renamed, reordered, deleted, painted on, tracked or changed from any panel, menu or Viewer drag; a drag stops cleanly when the selection or curve changes under it, and an unfinished drawing is cancelled when its target changes.</li>
+<li>Isolate: correcting a prompt or removing an object rebuilds the tracked result from the current prompts. SplineWarp's curved joins keep their own correspondence points.</li>
+<li>Text Design: a black or missing-frame stand-in no longer shows a source timecode.</li>
+<li>Feedback: the task menu is never blank. It says No shot, Loading..., No tasks or Choose a task, and a click on it says why instead of opening an empty sliver. The Shots panel's Feedback button brings the Feedback tab to the front.</li>
+<li>Write LUT from a Match Grade works. It could stop with an error, or bake the Match Grade without its source picture.</li>
+<li>Viewer bar: at a half-screen Viewer the Client look stays on the bar; the HDR screen chip shrinks to its icon first, and comes back when the Viewer widens.</li>
+<li>The Autonomy menu-bar app is offered from Kento now that it is released.</li>
+</ul></details>
+<details><summary>1.0.23 (build 7988) &nbsp; Nov 27, 2026</summary><h3>New</h3>
+<ul>
+<li>Segment comps cache from Edit mode itself: right-click a segment and choose Cache the comp, or use the ruler's Cache every stale comp and Cache in to out. The ruler shows what is cached, and playback reads the cached frames, at full or half scale. An edit inside the comp marks the cache stale and names what changed, and that segment plays live until it is cached again.</li>
+<li>Promote to a shot comp, in a segment's right-click menu, turns embedded segment comps into shot comps using the show's preset.</li>
+<li>Dissolves on a Cut: right-click a picture clip and choose Dissolve after this clip and a length, or No dissolve. Each join keeps its own length, and the cut points stay where they were. Cmd+T adds 24 frames. Clips without enough handles are refused, and the timeline is left as it was.</li>
+<li>Speed sections: Speed &gt; Speed sections (Shift+R) shows a rate strip on a Cut clip, with ripple previews and a shared speed graph. Common speeds open straight from the clip's label.</li>
+<li>Conform joins: select two or more events on a Cut track, then choose Join as one shot or Join and name the shot. A card under the bracket says what was joined, with Undo. Suggested joins are tagged on the track.</li>
+<li>Named Cut snapshots: save, rename, restore and compare named edits of a Cut. Compare with a snapshot shows it as a ghost lane above V1 and in the Viewer beside the current edit.</li>
+<li>Cut import asks which reel, source timecode, comment and clip name to trust, and imports FCPXML with exact timing. Drop-frame EDLs keep their counts. Files that can't be read say why before anything is imported.</li>
+<li>Drag a picture clip from Media onto a Cut track to overwrite it, or hold Cmd+Shift to insert. Each Cut can have its own output format.</li>
+<li>Carried editorial effects can be inspected on Cut segments.</li>
+<li>Show settings hold the show's new-shot numbering (New-shot numbering...), frame handles and plate defaults.</li>
+<li>Media: a comp's renders show as a version strip, and a reviewed version plays from Media at the version you pinned. PDF references show their pages as thumbnails. Small source previews are kept on disk, so bins open faster.</li>
+<li>Live bins can be taken over and released between seats, with a card when a drop is waiting on another seat.</li>
+<li>Library items place as soon as you drop them, with a fading tag naming what was placed and one Undo.</li>
+<li>Text Design live codes: Insert code opens a gallery of cards that show each value on this frame. Hovering a card previews it on the frame without an undo step. Codes from the file (Lens, Camera, ISO) read the plate's header. Each code chip opens its own settings, counters included.</li>
+<li>Compare: the Reference B controls are in the Viewer bar, Viewer B can show a graph reference placed separately, and Compare can line up two source clocks exactly.</li>
+<li>HDR: the Viewer bar says whether the screen is HDR or SDR and how much headroom it has, and HDR, extended range shows values above 1.0 on an HDR screen.</li>
+<li>The Timeline marks frames held at full quality, at a reduced size, and on disk in different colors.</li>
+<li>Receiving mattes on Merge and Grade are shaped at the mask strip.</li>
+<li>PlateDetail has size presets, grain matching of its own, and a progress rail for range checks that run through the Render Queue, with Retry when one fails.</li>
+<li>Saved face output has compact Make tracks controls: the runs found, a custom range, and Accept for the corrections.</li>
+<li>Render (Blender) has sampling and motion blur controls, starts at Draft, and offers a Transparent or World background for each renderer. Blender setup starts from the Blender application you choose.</li>
+<li>ScanlineRender2 renders position, normal and UV layers, and lets you choose material purposes.</li>
+<li>Splat Project has an Image alpha switch and an Edge feather.</li>
+<li>Phone camera: preview calibrated poses in a temporary Viewer camera, record and review takes before keeping them, and pick the sender. After a lost signal, Resume is needed before recording continues.</li>
+<li>Output delivery settings can be carried from one comp's Write to another's.</li>
+<li>MatteCorrect is in the Keyer menu and Tab search.</li>
+<li>Renders choose the CPU or the GPU by timing a few frames on each.</li>
+<li>Settings &gt; Speed and memory has a Temporary files folder. Clear the cache and the cache limit now count proxies, segment comp caches and look lattices.</li>
+<li>Properties panels dock like the other panels.</li>
+<li>The Assistant's Messages tab holds local drafts. Assistant-guided Trainer passes ask before they write.</li>
+<li>The Library in Media: browse your Personal, Studio and Show Libraries by folder, with real thumbnails and what each item is, search every Library at once, and add an item to the Node Graph or make a Read from its menu. Share to sends a setup to a shared Library or saves it as a portable file, with a choice to link or copy each file it uses.</li>
+<li>Hold input says what it is doing: Preparing input..., then Input held, and a short note when a hold is released and why. Settings lists the held inputs.</li>
+<li>Folders open in place in the file windows, each with a summary of what it holds.</li>
+<li>Flipbook range in Edit mode flipbooks a Cut at full resolution.</li>
+<li>A Roto with no input says why tracking stopped and shows the input to connect.</li>
+<li>ModelBuilder can move a stored mesh's points over the source picture.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>A loop made from Python or the remote control no longer crashes Kento at its next compute: it is refused.</li>
+<li>Opening Window &gt; Workspaces with an accessibility tool no longer crashes Kento.</li>
+<li>Startup no longer waits on macOS's Downloads prompt, and AI roto's Find no longer looks inside Documents.</li>
+<li>Movie helper processes end when their render ends.</li>
+<li>The Viewer bar no longer overlaps itself at narrow widths: the HDR chip shrinks to its icon.</li>
+<li>Checked menu items show their tick in the Viewer's Output menu and in the Viewer bar's row menus.</li>
+<li>Aji's lens line reads No lens when there is no lens character, and None comes first in the lens picker.</li>
+<li>Groups exported as .nk scripts keep Map Defocus and Edge Wrap masks and Prerender settings, and an Inverse Switch comes back as it was.</li>
+<li>Render node tasks wait for the Writes they depend on.</li>
+<li>Roto's Delete and Cut refuse a selection that holds locked items, instead of changing them.</li>
+<li>Kiri's solid foreground keeps green that isn't the leading channel.</li>
+<li>ScanlineRender2's Passes tab and a light's Shadows section no longer overlap their hints.</li>
+<li>SmartMerge's top row shortens its words in a narrow panel instead of cutting them.</li>
+<li>An autosave no longer releases held inputs.</li>
+<li>The Node Graph's hover cards follow rewiring, Undo and Redo.</li>
+<li>Show input in face review and the Matte panel finds the docked Node Graph.</li>
+<li>Cut import reads OTIO files whose image sequences don't say what to do about missing frames, such as the studio's dailies lists.</li>
+<li>Text Design's Insert code opens even when its input can't be read, such as an offline plate. The file's cards then say the value is unavailable.</li>
+<li>Closing a Viewer while playback fills its cache can no longer crash Kento.</li>
+<li>Opening a panel after a comp's Viewers have closed no longer crashes Kento.</li>
+<li>A Roto point picked in one comp no longer stops L from playing another comp.</li>
+<li>Closed HeatHaze, Levels and Color Curves panels no longer report errors when their node changes.</li>
+</ul></details>
+<details><summary>1.0.22 (build 7433) &nbsp; Nov 26, 2026</summary><h3>New</h3>
+<ul>
+<li>Color Transform is a new node that converts the picture from one color space to another, with the gamut and the gamma chosen separately. What for sets both pairs for the common cases (camera log in, a review conversion, an sRGB graphic, a camera-log round trip), Guess from the file reads the Read above it, the swap icon turns the conversion around, and a line under it says whether it can be undone. Its tone mapping and gamut compression choices are shown but not in Kento yet.</li>
+<li>One color space picker everywhere: the Read's color space button, the Write's purpose, Show settings, the proof sheet and every color space control open the same picker, with search (old names too), families and the file's suggestion.</li>
+<li>Aji is a new film look node: looks worked out from the current frame, a lens picker, detail by size (fine, mid, coarse), a skin mask, projection wear (gate weave, dust, hairs, scratches), False Color for exposure and Export LUT. Its presets are the same files the Aji plugin reads. A new Aji leaves the picture as it is until you pick a look; None, first among the looks, takes it back to clean, and the lens picker's None takes the lens off. Printer lights read in points or stops.</li>
+<li>Roto tools follow the Roto whose panel is open, whatever the Viewer shows. Viewing a node further down, the shapes follow the moves between (a Tracker's match move, a Transform, a CornerPin, a Reformat): the outline sits on the matte you see, and what you draw lands in the Roto's own pixels. A warp between them is named in the Roto row.</li>
+<li>Tracking you can watch: Tracker, CameraTracker, PlanarTracker and face tracking run off the interface, and the Viewer follows the run frame by frame while the rest of Kento stays responsive.</li>
+<li>CameraTracker uses a matte wired into its mask input, so moving foregrounds can be left out of the solve.</li>
+<li>Reset to default everywhere: double-click a slider's handle or a control's label, or right-click and choose Reset to default. Each reset is one undo.</li>
+<li>The Viewer's Output button starts and stops a clean picture on a second display; its arrow opens the settings: which display, framing (Fit, Follow Viewer, 1:1 pixels), color, and guides and overlays. The feed keeps pace with its display.</li>
+<li>A motion blur button beside Working resolution turns on a faster motion blur preview for that Viewer. With Full motion blur on a still frame checked, the full blur comes back a second after you stop.</li>
+<li>Stock Grain and Grain Synth: the two grain nodes have their own names and presets. Stock Grain has the classic film stocks; Grain Synth has film formats, camera noise at a chosen ISO, a light grain for generated plates and named test grains, and Match a scan reads a grain table. Film Lab's grain look uses the same presets.</li>
+<li>A node waiting for an input (a plate, a matte, a depth pass) passes its main input through instead of failing: Properties says "Waiting for Plate" with what to connect, and its tile has a small amber clock.</li>
+<li>Edit mode keeps each clip's history: hover a step in History to preview its timing on the clip, and click to go back to it. Keep Clip History is in Settings > Node Graph.</li>
+<li>Transition... is in Edit > Node, beside Swap A and B and Precomp selected.</li>
+<li>Edit mode's segment comps are cached through checked Render Queue previews, and an embedded segment comp can become a shot file of its own.</li>
+<li>The Blender link carries more: static Gaussian splats as point clouds (Blender 5.3 and newer), sun, point and spot lights, classic materials, and the film-back width for camera solves. The Render node renders frames in Blender, with Cycles or EEVEE, from its own controls.</li>
+<li>DNG camera raw sequences read as footage.</li>
+<li>Matte correction is a guided panel: strokes and regions on a frame, a seed check before solving, previews, and Review and Output tabs with the job's details.</li>
+<li>Display setups: save the window and panel arrangement for a set of displays by name, and bring it back; a missing display keeps its place until you choose otherwise.</li>
+<li>Report a problem can record a voice note, and a pasted picture goes on the report.</li>
+<li>Viewer > Compare lists every compare mode and the B input, and the Viewer's bars no longer cut their controls off when narrow.</li>
+<li>File windows fit their screen, and wide columns scroll sideways.</li>
+<li>Kitsu can be read through an optional connector, turned on in Settings.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Pasting a picture into Report a problem, with Cmd+V or the Paste a picture button, crashed Kento. It no longer does.</li>
+<li>Quitting while the comp was computing, playing or tracking could hang. Quit now ends in a few seconds.</li>
+<li>DepthGenerator no longer reports a reader error before its depth files exist.</li>
+<li>HighlightRebuild says so when its Profile is off, and finds a sun only a few pixels wide.</li>
+<li>To ACEScg's Guess from the file also reads the generator from the file's path.</li>
+<li>The Assistant's answers are legible again.</li>
+<li>Roto's tool palette, Paint's rail and the Annotation tools draw inside the Metal Viewer again.</li>
+<li>The clean output's pixels stay steady after a fractional pan.</li>
+<li>A tracked point can be dragged again after a run.</li>
+<li>Script opens and load errors are reported in Kento's own sheet, and the log no longer fills with a warning at every pointer move.</li>
+</ul></details>
+<details><summary>1.0.21 (build 7092) &nbsp; Nov 25, 2026</summary><h3>New</h3>
+<ul>
+<li>Text Design is a new text node with its own panel: type, place and style text over the picture, with presets, drawn by Kento's own text renderer. Dragging a frame corner resizes it, and text that runs past the frame is clipped to it.</li>
+<li>PlateDetail has a Split view and a generated-base view, so you can see the base the detail is rebuilt over. It refuses a pass whose framing doesn't match the plate before resizing anything, and says why.</li>
+<li>Projection has a guided tracked camera move: a path through the setup that follows the shot's camera, with the pair of Projection nodes drawn as one compact card on the graph that you can reverse.</li>
+<li>ProofSheet has Check everything: one click refreshes the live samples and sends every available check to the Render Queue. Start queue runs them. Everything is the default test set, with Quick, Before delivery and Custom beside it.</li>
+<li>ProofSheet's Tech check runs as sampled jobs in the Render Queue, each reading a shot's first, middle and last frames. Color checks show their evidence: the plate Reads, the delivery Write, and the source comp or Asobi contact sheet a clip came from. Intended keeps a color difference you meant, with its reason, saved with the sheet.</li>
+<li>The Library gets more places and setups. Media shows Library locations and folders, and a selection of nodes can be saved there from the graph as a setup, with its animation and its nested nodes, then moved to another machine with its dependencies copied.</li>
+<li>Encryptomatte can make a new layer: choose New layer... at the bottom of the Layer menu, name it, and press Create layer. The name is checked, and the change is one undo. With Matte Name on auto, the name follows the matte source through Dots and group inputs.</li>
+<li>Edit mode has picture controls on each clip in Properties, such as crop with a feathered edge, that stay with the clip when you move or ripple it.</li>
+<li>Edit mode has retime choices for a clip: how in-between frames are made, including fractional frame blending, so a slowed clip can blend neighbors instead of repeating them.</li>
+<li>Edit mode plays sound above 0 dB: a boost on a clip or track is heard in playback and in movie mixes, and the Sound level fields and sliders stay in step after Undo.</li>
+<li>CameraTracker can track and solve backward through a custom range, in Kento's solver and in Blender's, and checks that a retained lens model still fits before using it. Its Viewer toggles and hidden selection stay in step.</li>
+<li>CameraTracker can apply its lens and a Blender setup from the node, and Blender is the solver when it's found (Automatic), with Kento's solver otherwise. Settings remembers the Blender setup, and the Assistant's optional Blender link says honestly whether it's connected.</li>
+<li>Lens imports Lensfun poly3 and poly5 fisheye calibrations.</li>
+<li>Axis3 reads FBX local transform animation. ModelBuilder edits stored objects without loss, and its position key and wheel steps are fixed.</li>
+<li>PointCloudGenerator shows a point cloud rebuilt from a known camera pair in the 3D Viewer, with a limit on matching attempts.</li>
+<li>ScanlineRender2 has Automatic, On and Off lighting, visible-side controls for which faces to draw, and square sampling.</li>
+<li>Tab holds a chain: hold Option on a chosen node to preview a local filter chain, review it and insert it as ordinary editable nodes.</li>
+<li>Despill's new nodes start on Limit to max, which caps the strongest screen channel by the larger of the other two and shifts skin tones least. Saved comps keep the method they use.</li>
+<li>Screen keyers rebuild the color of 4:2:0 movies (H.264, HEVC) before keying, so their edges key cleaner; ProRes 422 and other 4:2:2 footage can turn it on per node.</li>
+<li>File windows show a folder's contents in the same window: a summary of what a folder holds, and its direct subfolders.</li>
+<li>The Roto panel explains a refused point deletion (a shape keeps three points, a stroke two) in a notice by the node, and a keyed stroke's Move opens its Transform controls.</li>
+<li>Gizmos imported from .nk run their Python buttons, including nested ones, and bound their sample counts and proxy expressions.</li>
+<li>The Assistant keeps a local journal of the suggestions you took and turned down.</li>
+<li>Tracker can analyze faces on your Mac: choose a range (the comp, the input or your own) and an analysis size, run it as a background job, then review each face's landmarks and contours in the Viewer, correct them over a range with falloff, fill gaps with their own segments, and send reviewed keys to a Tracker or Roto.</li>
+<li>Edit mode inserts gaps into a Cut's tracks, filled with nothing, a slug, a color or a text slate, with ripple and one undo.</li>
+<li>A cut you import is reviewed before its Cut nodes are made: shot names follow a pattern you set with chips, and a notice by each event repairs a name that doesn't match.</li>
+<li>Conform keeps hand joins per take, so a plate's pull plan shows where takes meet.</li>
+<li>References in Media: stills, movies and PDFs sit in a bin without being changed, with color-managed thumbnails, and open in Quick Look from Media or from a reference card in the Node Graph.</li>
+<li>Render samples camera, lens, lights and moving geometry separately across the shutter for motion blur, and evaluates a scene at its own frame offset.</li>
+<li>Splats carry their projections through scenes: an image projected onto splats renders in an ordinary Render, and Splat Project shows its sources, visibility and held timing.</li>
+<li>Highlight Rebuild has an editable intensity profile for its cores.</li>
+<li>Matte corrections are kept in portable nodes that hold each corrected frame.</li>
+<li>Prerender can send to named studio locations and checks what it wrote by reading it back.</li>
+<li>The Shot panel shows queued dailies on its versions.</li>
+<li>A phone used as a live camera shows its incoming poses, with connection controls per comp.</li>
+<li>The Viewer can send a clean picture to a second display: Viewer &gt; Output feed... (or Output on the Viewer bar) shows the Viewer's image full screen on the display you choose, with no interface and no cursor, in Rec.709 (the comp's own ACES or OCIO setup), and keeps drawing while you work in other apps. Asobi Live can stream it to a client session.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>Kento's own nodes no longer show text boxes where a choice or a control belongs. Encryptomatte's matte name is a menu of the layer's matte names with New name...; MatteCorrect's matte channel a menu of the matte input's channels; Profile's frame range two frame fields with Comp range; AddTimeCode's start a timecode field that refuses a timecode the rate can't have and says why; FrameRepair's bad frames show as chips, a run of frames as one; Paint's Saku job, Isolate's matte folder and CreateLUT's graded pattern have Browse. ToACEScg's view menu lists the default display's views before a display is chosen.</li>
+<li>Movie Writes stream their frames straight to Apple's encoders instead of writing and rereading a TIFF for each frame, and keep a Cut's sound; a failed write leaves the previous movie in place.</li>
+<li>Renders and reopened comps no longer pile up in memory: closed comps' nodes are released and the Viewer's stored frames are returned. Two-hour soaks of repeated show comps on a 16 GB Mac mini stayed level, where 1.0.20 grew past 20 GB and crashed.</li>
+<li>Heavy comps are much faster on an ordinary Mac. On a 16 GB Mac mini, RAI_010 frames take about 6 seconds, down from about 20, and the comp opens in about 4 seconds, down from 15. BOU_030 now renders where 1.0.20 crashed, and LAU_010 is 20% faster using 200 MB less.</li>
+<li>Large frames use less memory to render: float and half planes are returned from shared storage, blurs and expansions skip channels nothing reads, and perspective warps are built a row at a time.</li>
+<li>Headless renders share the app's cache settings, so a render from the command line behaves as it does in the app.</li>
+<li>Isolate's edge work scales with the Viewer's resolution, so it stays quick at 1:2.</li>
+<li>PixelKernel's notice names the first error line and opens the kernel from the failure notice.</li>
+<li>Defocus says when it renders its full kernel, and imported quality settings are kept.</li>
+<li>Projection explains an image hold and protects a linked frame field from being typed over. Its EXR layers stay in order and can be chosen one at a time.</li>
+<li>Edit &gt; Node has the Connect commands.</li>
+<li>Alembic exports keep the scene's exact frames, and a cut exported as an EDL logs the clips whose speed ramp went out at its average speed.</li>
+<li>Long curve names stay inside the key-properties popovers. Imported CameraShake keeps the shape of its nonlinear knobs.</li>
+<li>Cryptomatte picks stay distinct across a complete manifest.</li>
+<li>The Temporal toolbar works with an imported cut and keeps Media visible.</li>
+<li>Edit mode plays proxies while playing and shows full resolution when paused.</li>
+<li>ProofSheet's brightness check flags a shot a full stop away from the rest (half a stop on Strict), measured on real sequences so ordinary changes of light aren't called odd, and a ProofSheet made from a cut keeps its frame picks in source time.</li>
+<li>Alembic exports keep a camera's animated focus distance and f-stop.</li>
+<li>ProofSheet's color-space check reads each file's own color tag, so an EXR tagged sRGB but read as linear is flagged.</li>
+<li>A show's plate pull paths are edited with token chips and a preview of the paths they make.</li>
+<li>Inference refreshes its cached results when you change or reload a model.</li>
+<li>Movies play much faster: Kento keeps one decoder open per movie instead of starting one for each frame, and stepping the playhead no longer throws away the frame being made ahead. A UHD ProRes clip plays in real time on a Mac Studio once cached, and about 15 fps on a first pass on a Mac mini.</li>
+<li>The Timeline's green line of cached frames shows again on every comp, a little brighter so it reads at a glance.</li>
+<li>The Viewer output feed shows the frame the Viewer already has, playing or paused, so it never sits on "Waiting for the picture". Its picture goes to the display untouched (the display's own color profile, as a clean feed should), Start and Stop show whether it's running, and its sheet takes clicks at once.</li>
+<li>The Viewer node's Settings tab: stereo and the input process node are menus, and its labels fit.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>A movie Write with timecode (ProRes, H.264, HEVC) failed in 1.0.20; it now writes and returns.</li>
+<li>Opening a Read's color evidence on a movie still or a sibling shot no longer crashes.</li>
+<li>A wire dropped on a ProofSheet tile fills the gap and undoes in one step.</li>
+<li>ProofSheet's findings and evidence expire when an upstream time or file changes, instead of showing a stale result.</li>
+<li>A Cut's retime keeps its fast extent without declared media bounds, and available source handles are kept for the last fractional samples.</li>
+<li>A .nk's color space names survive the round trip.</li>
+<li>Encryptomatte's auto names follow a renamed or reconnected source after you save and reopen.</li>
+<li>Roto's notice cards mark an alert with a full amber outline instead of a bar down one side.</li>
+<li>Known Lens solve tracks match what Undistort expects.</li>
+<li>An unfinished Paint stroke is canceled when the Viewer loses focus, instead of being left half drawn.</li>
+<li>Levels' box pick clears its marks at once.</li>
+<li>Frame ranges with seven-digit frame numbers keep their subframes.</li>
+<li>A crash when clicking during playback (Python freed interface objects on a background thread) is fixed: that cleanup now happens on the interface's own thread.</li>
+<li>Writing a stereo pair, or a deep image, works again after the movie engine joined every Write.</li>
+<li>The file browser lists folders holding files named like face-0.png, instead of failing.</li>
+</ul></details>
+</body></html>
+]]></description>
+            <enclosure url="https://review.byautonomy.com/download/kento/Kento-1.0.28.15971.zip" length="644331300" type="application/octet-stream" sparkle:edSignature="Ds8zXaHdw4jSHw5BUdug+JxJ79N35o5CNzCv/JC5p6ol4d5EzhW3OAZjV3Wc+Mw25wbCc1uHpcdVjra9r3aUDw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://review.byautonomy.com/download/kento/Kento15971-13740.delta" sparkle:deltaFrom="13740" length="7687106" type="application/octet-stream" sparkle:edSignature="VY2+h8eAovhIFblzpZDdnYJHTj6kjsTnOIxfdbqAmNetzshzQ8RXa37CV/7lSeK943sFyr6zt8PDMRpp0+r0CQ=="/>
+                <enclosure url="https://review.byautonomy.com/download/kento/Kento15971-12771.delta" sparkle:deltaFrom="12771" length="11694126" type="application/octet-stream" sparkle:edSignature="7LP3PdnVb7xaeI9ol1CVr3K/wFHPup15jNPKmaqDMrRp5pI2Fykc/jVkcQ+JXdVXY/8NnZnzraOKav3Z/n5SDA=="/>
+                <enclosure url="https://review.byautonomy.com/download/kento/Kento15971-8382.delta" sparkle:deltaFrom="8382" length="45802174" type="application/octet-stream" sparkle:edSignature="MgLM7SImg5Usnu1AGa++J/O2heQdJOSjfHC1JZPvPc3FPVK5z6G2tb/2gnY7MLytkvwIcNYLbObWljj6r4j8Cg=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.0.27</title>
             <pubDate>Sun, 13 Dec 2026 11:37:04 -0800</pubDate>
             <sparkle:version>13740</sparkle:version>
@@ -797,338 +1213,6 @@
             <sparkle:deltas>
                 <enclosure url="https://review.byautonomy.com/download/kento/Kento12771-8382.delta" sparkle:deltaFrom="8382" length="39193662" type="application/octet-stream" sparkle:edSignature="RVKdguauTEu0W6m78kg3V7xPXnGX5hNL0oN4dECnYSVCkAgL7ZjMm552TD/t1UrIHi1QLwC5djEXJgfk180kAg=="/>
                 <enclosure url="https://review.byautonomy.com/download/kento/Kento12771-8283.delta" sparkle:deltaFrom="8283" length="41065082" type="application/octet-stream" sparkle:edSignature="zucz0rQwMBg2WRPw+adlsegbkDEyPGYEKbqsK2mKPcTpvIGRUXhf14gj/bspEWt0FYe9YBF4fDdtigeqtffdCQ=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>1.0.25</title>
-            <pubDate>Tue, 01 Dec 2026 10:00:40 -0800</pubDate>
-            <sparkle:version>8382</sparkle:version>
-            <sparkle:shortVersionString>1.0.25</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<!doctype html><html><head><meta charset="utf-8"><style>body{font:13px -apple-system,sans-serif;line-height:1.5}h2{font-size:16px}h3{font-size:14px}summary{cursor:pointer}details{margin:16px 0}li{margin:4px 0}</style></head><body>
-<h2>1.0.25 (build 8382) &nbsp; Dec 1, 2026 &nbsp; This version</h2><h3>New</h3>
-<ul>
-<li>The color picker has views, chosen from the menu by its name: Square, Wheel, RGB (a painted track for each channel, 1 at the middle), HSV, TMI (Temperature and Magenta, to warm or cool a light without changing its brightness) and Kelvin (a light's color from 1000 to 12000 K, with Candle, Tungsten, Daylight and Shade). It opens in the view you used last. Under every view, a Luminance row scales the color brighter or darker on a scale in stops from 0.001 to 64, keeping its hue and saturation, so smoke, fire and lights go past 1, and an Intensity row beside it resets to 1. The square and the wheel show the color without its brightness, so a dark scene-linear color shows its hue instead of sitting in the black. Every track resets to its default with a double-click or from its right-click menu.</li>
-<li>PlateAlign has a 2D mode: it places a plate in a reference movie from the two pictures (position and scale), with no camera. The Simple guide holds the mode menu, 2D opens on its own page, frames are read when they are needed, and a refusal says what to change. The Remote control (MCP) can run it: platealign.align2D solves, waits and answers with the move and the error, and platealign.bake2D bakes it.</li>
-<li>A Write's panel has a Render button. It puts the Write at the top of the Render Queue and starts it in the background; while it waits or renders the button reads Stop, and a line under it follows the job. When it can't render, a card by the button says why. Movie Writes (QuickTime, with ProRes, H.264 and HEVC) now write every frame, in order, into one file, at the comp's frame rate.</li>
-<li>HeatHaze: each preset sets its own pre-roll (48 frames for Desert distance up to 240 for Smolder), so the first frame already looks like the middle of the shot. A Start row sits under the mode and on Simple's Play step. The panel is in sections (Sources, Flow, Look, Bounds, Depth), and the light has an intensity in stops and a color.</li>
-<li>Furea: every element row can be keyed, so the lens elements animate. The Horizontal streak's long rays, ring ghost and pills each have an amount row, and its glow intensity at 0 takes the whole glow away. A fast zoom keeps every ghost, so a zoom lens's wide end no longer pops. "From the lens" is now Character, "Blocked by" is Occlusion, and the Character switches say when they change nothing for the chosen lens.</li>
-<li>Aji: Fast quality skips the softness gather, acutance, projection dirt and the grain kernel, about three times faster on looks with softness; Full is unchanged. Each lens trait's slider now ends where the trait stops growing. A new probe lens, the Laowa Macro Probe 24mm f/14.</li>
-<li>File &gt; Comp settings... opens the Project panel in Properties. The Viewer's palette keeps its One column choice.</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>RotoPaint's Clone, Reveal and Heal take the picture from where the source crosshair shows. A stroke painted in the Viewer read the source on the opposite side of the brush, so over a title card it laid streaks of the text instead of the plate. Strokes painted before this version keep the source they were drawn with; set their offset again in the stroke's settings to move it.</li>
-<li>Kento's app menu (About, Settings, Quit) works from the splash instead of staying grayed for a long while after launch, and Cmd-Q works then. Startup is about 7 seconds shorter.</li>
-<li>The color picker's space menu is a short list (the working space, the display, Linear Rec.709, the compositing log, ACES2065-1 in an ACES comp), with More... for every space of the config by family, instead of listing them all.</li>
-<li>The color picker shows a picture's colors through the comp's own display and view (it had fallen back to plain sRGB), and its color space menu converts the RGB and HSV values into the space chosen (they had stayed the working space's numbers). Interface colors (backdrops, preferences) stay plain sRGB on the classic square, as their swatches show them.</li>
-<li>Color swatches and painted tracks in Properties, and the Viewer's loupe, show colors through the comp's display and view; they had fallen back to plain sRGB.</li>
-<li>Kento's update cache goes to a vegas4TB drive only where it is plugged in, and downloaded updates unpack on the Mac's own disk.</li>
-</ul>
-<h2>Earlier updates</h2>
-<details><summary>1.0.24 (build 8283) &nbsp; Nov 30, 2026</summary><h3>New</h3>
-<ul>
-<li>Aji's looks: 25 new looks named by situation (Day, Night, Interior, Portrait, Format, Period and Genre), each with a one-line tip, after the ten looks you know, which keep their places and render as before. The panel groups them under folding headings, with only the picked look's group open, a pictures or list toggle, and None on the look row; the whole Looks section folds to its one row from the chevron. Glow, halation and diffusion are restrained across every look, so only the looks meant to glow (golden hour, heavy mist, eighties glow) do. Picking a look after another leaves nothing of the first behind, and is one Undo.</li>
-<li>Aji's lens menus mark each lens not traced from its own optical design with an asterisk (a work-alike, traced from a stand-in of its era or modeled on its published character); its tip says which. The 22 traced lenses and the reference lens, Clean modern prime, are unmarked. The same marks are in Furea's cinema lens picker. Comps keep their lens.</li>
-<li>Aji's Bokeh section reads as a camera panel does: Depth of field first, then camera, aperture, character and lens behavior, each folding to one line that says what it is set to (lens behavior starts folded). Depth of field is Artistic or Physical. Physical blurs as a real lens does from focal length, T-stop, focus distance and sensor width (a 3D camera's film back, an anamorphic's desqueezed width), read from a linked camera or the plate's metadata, with each traced lens's field curvature and focus breathing, and the lens's character following the camera's focal length (a "scaled from" line names the design it comes from). Physical's bokeh comes from the lens's traced spherical aberration (the Sph Ab row), differs in front of and behind focus, and layers a blurred foreground over a sharp background without halos; its brightest small lights scatter into clean discs. Bokeh Noise, Noise Scale and Onion Rings work in both Artistic and Physical (at 0, Artistic is unchanged). The camera menu says what each source gives before you pick it; a linked camera's numbers read back with the link mark; Pick draws a crosshair with the depth under it, and with a camera linked takes only focus distance off it, with a link mark to put it back on the camera's focus. A keyed focus distance is Manual, and Pick keys it. A depth pass whose only channel has another name (Blender's Z) is read.</li>
-<li>Furea is out of beta, with a new panel. Start from shows your own frame through each starter flare, four across, with None (the plate untouched) first and chips for Daylight, Night, Anamorphic, Vintage, Yours and Studio; once you change the flare the pictures fold to one line saying what changed, and they wait while playing. The lens picker lists cinema lenses first, the same lenses as Aji's menu plus zooms typed from their patents, each saying how its ghosts are made (traced from its patent, from a stand-in, or modeled). A zoom is one lens with a keyable Focal Length row through its whole range, and its ghosts follow smoothly as it zooms. With a cinema lens, Whole flare's from the lens rows take its ghosts, iris star, streak, glow and coating, each switchable, each from that lens or another, with an amount; switching a part off puts the flare's own back, and Lens defaults puts them all back. Under an Aji that has a lens, Furea offers that lens once. Add element opens a library of every element's looks, each drawn by Furea, searchable, with this lens's looks first; click to add one, or drag it onto the stack. The stack shows each element drawn. Output and Quality are their own sections, and the Viewer names the light and every element's mark. Comps made before keep the flare they had, exactly.</li>
-<li>HeatHaze makes smoke. Its second mode is now called Steam or smoke (comps made before load as they were), and four new presets are named by situation: Chimney smoke, Smoke column, Smolder and Exhaust smoke. Presets now set the steam's color too: the smoke ones are grays and browns, and the steam presets put the light gray back. It is a 2D simulation, right for background and midground smoke and chimneys, not for a column close to the camera.</li>
-<li>HeatHaze's smoke is lit. In Steam or smoke mode, Look has a light (a direction dial like the wind's, and an elevation), a shadow (how much the smoke shades itself away from the light, with a tint for the shade) and wisps (detail finer than the simulation's grid, carried by the flow, with their size in pixels). Flow has a weight: 0 is neutral, above 0 sinks (steam's own is 1, and heavier lets dust and ash settle), below 0 rises. A new preset, Dust drift, carries warm dust sideways and lets it settle. The smoke presets now set a light, a shadow and wisps; comps made before keep their pixels exactly.</li>
-<li>Machine learning models: Analyze (it was Work out the shot) runs a model over the shot into Kento's cache, and a new Prerender row in the Inference panel writes the result over the comp's range to files and reads them back. Results are kept between sessions by the picture going in, so reopening a comp tomorrow reads them instead of running the model again. Big frames run at the model's own size and are scaled back by default: depth and matte models are many times faster on 4K and larger plates, with no seams or disagreement between tiles. The tile size is a menu, for models that suit tiles.</li>
-<li>Match Grade: Auto-analyze Per Frame fits each current source and target frame pair as you move through the shot, leaving the stored grade alone; Match Different Clip fits power as well as slope and offset, from each channel's tones. Create LUT has a Smoothness slider under Table, from 0.001 to 1 (0.05 by default), with two gray ramps showing the fit at 0.001 and at your value; after writing, the check names the steps in the ramp when the fit follows noise.</li>
-<li>Library: favorites, bins and smart groups; a list or thumbnails with a size slider; sorting by Newest, Name or Kind; and chips for Setups, Elements and References. A details column shows an item's preview, facts, tags, bins, Versions and where it is used. Add folder... makes a subfolder where you are, and folders you had open come back after browsing subfolders. Import setup file... receives a shared setup in one popover, where you review its author, note, inputs and every file before anything is added.</li>
-<li>Text Design: layouts of separate text blocks at nine places on the frame, from a gallery (Dailies burn-in, Client slate, Tech QC and the title situations); hover to preview, click to use, Save this layout to keep your own. The Viewer's output menu has Burn-in with the same layouts, labeling each frame sent to a display with that frame's own metadata.</li>
-<li>Camera: Camera Properties holds the phone live link (Live link, Start listening, Copy address for the phone), with Transform and Lens folding to lines that show the camera's values. A Camera or Axis read from an Alembic, FBX or .chan file follows later saves of that file, each update one Undo.</li>
-<li>ModelBuilder: draw a Card or a Box in the source Viewer, adjust its corners and Create; rename, duplicate, hide, delete or move objects from the Objects list; move selected vertices by position, rotation and scale, or flatten them onto their best-fit plane. Locked frame holds the source picture and its projector together.</li>
-<li>3D: ReadGeo brings in materials and lights from FBX and USD files; WriteGeo writes point clouds, lights and materials to USD. Blender renders return depth and every enabled pass and AOV in one multilayer EXR, and Add to queue renders a whole frame range as one Render Queue job.</li>
-<li>Card2: key the lattice shape over the shot with the diamond beside the modes; shapes blend between keys.</li>
-<li>Directional Blur: Pixel Aspect for anamorphic and other non-square pixels, and a Holdout Channel that keeps chosen pixels out of a zoom blur. VectorBlur2 reads premultiplied motion vectors.</li>
-<li>PixelKernel library: PixelRepeat (bright pixels pulled into streaks), Demosaic, Normal Ray Reflect, forward and inverse DCT, signed distance fields from alpha, and Facetizator (colors averaged inside regions). The Tetrahedral color kernel takes RGB.</li>
-<li>Prerender: the studio's providers (Render on, Create Write, Create Read, Read back) are set once in Settings > Preferences > Shot and studio, and the Render row is simpler.</li>
-<li>Roto: when following a track, mesh tracking or plane tracking finds nothing, a card says why and how to go on, and the shape's earlier keys and links stay.</li>
-<li>Remote control: a guide tool gives an assistant driving Kento the guide to Aji, Furea, HeatHaze, Kiri, PlateAlign, Projection and Kento's other own tools before it sets them up, with each node's controls read live. Node Help, saved face review and ModelBuilder edits are reachable too.</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>Playback: a Viewer showing Aji stays in Kento's own render engine, so a 1080 ProRes plate with Aji plays at about 22 fps instead of 1 to 2. With a panel open, the Viewer no longer repaints without end and rows no longer restyle every frame, and Aji's look tiles wait while playing (they were also upside down).</li>
-<li>Playback: the playback cache turns each frame into the Viewer's picture on the GPU (the display transform, solo, exposure and the step to 8 bit), and on the CPU where the GPU can't match it (the Viewer's gamma other than 1, a session CDL). On a Mac mini that step takes about 4 ms a 1080 frame instead of 26, and 14 ms a UHD frame instead of 106. Held frames are shown on the GPU directly, and ACES 2.0 runs on the GPU.</li>
-<li>Playback: uncached frames are made faster. On a Mac mini, a 4.4K EXR plate plays at about 6.5 fps uncached (it was 1.3), and UHD ProRes a little faster. At Half, playback takes the engine's whole frame instead of tiles, and a frame already held is found without rendering it again. H.264 and HEVC movies read faster.</li>
-<li>Rendering: a 4K batch no longer renders its first frame three times. The CPU or GPU choice is remembered for each Mac, version of Kento, picture size and comp, so later batches start on the remembered path with no measuring frames, and a first batch measures with one frame, not two.</li>
-<li>Rendering: a movie Write whose encoder stalls no longer hangs the render, and movies already finished are kept.</li>
-<li>Aji: purple fringing beside highlights is bounded and turns white as it grows, instead of hard magenta. Stock Default grain is as grainy as the stock, has no repeating pattern at UHD and 8K, and no longer speckles in the dark; nothing goes below black in a display encoding. New Aji nodes get these; comps made before render as they did.</li>
-<li>Aji's lens center, vignette ring, lens map and Pick focus didn't show in the Viewer; they do now.</li>
-<li>Furea: a new Furea's traced ghosts no longer clip into a second sun far from their light. Each ghost's edge softens with its size, with no stair steps, the big colored washes are fainter, small ghosts carry the light real flare photographs show, and a ghost no longer flashes for a frame or changes shape as its light moves. Comps made before keep the flare they had, exactly.</li>
-<li>HeatHaze: the emitters you draw are kept in a .ko.</li>
-<li>Roto and RotoPaint respect locks everywhere: a locked shape, point, layer or the Root can't be moved, scaled, keyed, renamed, reordered, deleted, painted on, tracked or changed from any panel, menu or Viewer drag; a drag stops cleanly when the selection or curve changes under it, and an unfinished drawing is cancelled when its target changes.</li>
-<li>Isolate: correcting a prompt or removing an object rebuilds the tracked result from the current prompts. SplineWarp's curved joins keep their own correspondence points.</li>
-<li>Text Design: a black or missing-frame stand-in no longer shows a source timecode.</li>
-<li>Feedback: the task menu is never blank. It says No shot, Loading..., No tasks or Choose a task, and a click on it says why instead of opening an empty sliver. The Shots panel's Feedback button brings the Feedback tab to the front.</li>
-<li>Write LUT from a Match Grade works. It could stop with an error, or bake the Match Grade without its source picture.</li>
-<li>Viewer bar: at a half-screen Viewer the Client look stays on the bar; the HDR screen chip shrinks to its icon first, and comes back when the Viewer widens.</li>
-<li>The Autonomy menu-bar app is offered from Kento now that it is released.</li>
-</ul></details>
-<details><summary>1.0.23 (build 7988) &nbsp; Nov 27, 2026</summary><h3>New</h3>
-<ul>
-<li>Segment comps cache from Edit mode itself: right-click a segment and choose Cache the comp, or use the ruler's Cache every stale comp and Cache in to out. The ruler shows what is cached, and playback reads the cached frames, at full or half scale. An edit inside the comp marks the cache stale and names what changed, and that segment plays live until it is cached again.</li>
-<li>Promote to a shot comp, in a segment's right-click menu, turns embedded segment comps into shot comps using the show's preset.</li>
-<li>Dissolves on a Cut: right-click a picture clip and choose Dissolve after this clip and a length, or No dissolve. Each join keeps its own length, and the cut points stay where they were. Cmd+T adds 24 frames. Clips without enough handles are refused, and the timeline is left as it was.</li>
-<li>Speed sections: Speed &gt; Speed sections (Shift+R) shows a rate strip on a Cut clip, with ripple previews and a shared speed graph. Common speeds open straight from the clip's label.</li>
-<li>Conform joins: select two or more events on a Cut track, then choose Join as one shot or Join and name the shot. A card under the bracket says what was joined, with Undo. Suggested joins are tagged on the track.</li>
-<li>Named Cut snapshots: save, rename, restore and compare named edits of a Cut. Compare with a snapshot shows it as a ghost lane above V1 and in the Viewer beside the current edit.</li>
-<li>Cut import asks which reel, source timecode, comment and clip name to trust, and imports FCPXML with exact timing. Drop-frame EDLs keep their counts. Files that can't be read say why before anything is imported.</li>
-<li>Drag a picture clip from Media onto a Cut track to overwrite it, or hold Cmd+Shift to insert. Each Cut can have its own output format.</li>
-<li>Carried editorial effects can be inspected on Cut segments.</li>
-<li>Show settings hold the show's new-shot numbering (New-shot numbering...), frame handles and plate defaults.</li>
-<li>Media: a comp's renders show as a version strip, and a reviewed version plays from Media at the version you pinned. PDF references show their pages as thumbnails. Small source previews are kept on disk, so bins open faster.</li>
-<li>Live bins can be taken over and released between seats, with a card when a drop is waiting on another seat.</li>
-<li>Library items place as soon as you drop them, with a fading tag naming what was placed and one Undo.</li>
-<li>Text Design live codes: Insert code opens a gallery of cards that show each value on this frame. Hovering a card previews it on the frame without an undo step. Codes from the file (Lens, Camera, ISO) read the plate's header. Each code chip opens its own settings, counters included.</li>
-<li>Compare: the Reference B controls are in the Viewer bar, Viewer B can show a graph reference placed separately, and Compare can line up two source clocks exactly.</li>
-<li>HDR: the Viewer bar says whether the screen is HDR or SDR and how much headroom it has, and HDR, extended range shows values above 1.0 on an HDR screen.</li>
-<li>The Timeline marks frames held at full quality, at a reduced size, and on disk in different colors.</li>
-<li>Receiving mattes on Merge and Grade are shaped at the mask strip.</li>
-<li>PlateDetail has size presets, grain matching of its own, and a progress rail for range checks that run through the Render Queue, with Retry when one fails.</li>
-<li>Saved face output has compact Make tracks controls: the runs found, a custom range, and Accept for the corrections.</li>
-<li>Render (Blender) has sampling and motion blur controls, starts at Draft, and offers a Transparent or World background for each renderer. Blender setup starts from the Blender application you choose.</li>
-<li>ScanlineRender2 renders position, normal and UV layers, and lets you choose material purposes.</li>
-<li>Splat Project has an Image alpha switch and an Edge feather.</li>
-<li>Phone camera: preview calibrated poses in a temporary Viewer camera, record and review takes before keeping them, and pick the sender. After a lost signal, Resume is needed before recording continues.</li>
-<li>Output delivery settings can be carried from one comp's Write to another's.</li>
-<li>MatteCorrect is in the Keyer menu and Tab search.</li>
-<li>Renders choose the CPU or the GPU by timing a few frames on each.</li>
-<li>Settings &gt; Speed and memory has a Temporary files folder. Clear the cache and the cache limit now count proxies, segment comp caches and look lattices.</li>
-<li>Properties panels dock like the other panels.</li>
-<li>The Assistant's Messages tab holds local drafts. Assistant-guided Trainer passes ask before they write.</li>
-<li>The Library in Media: browse your Personal, Studio and Show Libraries by folder, with real thumbnails and what each item is, search every Library at once, and add an item to the Node Graph or make a Read from its menu. Share to sends a setup to a shared Library or saves it as a portable file, with a choice to link or copy each file it uses.</li>
-<li>Hold input says what it is doing: Preparing input..., then Input held, and a short note when a hold is released and why. Settings lists the held inputs.</li>
-<li>Folders open in place in the file windows, each with a summary of what it holds.</li>
-<li>Flipbook range in Edit mode flipbooks a Cut at full resolution.</li>
-<li>A Roto with no input says why tracking stopped and shows the input to connect.</li>
-<li>ModelBuilder can move a stored mesh's points over the source picture.</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>A loop made from Python or the remote control no longer crashes Kento at its next compute: it is refused.</li>
-<li>Opening Window &gt; Workspaces with an accessibility tool no longer crashes Kento.</li>
-<li>Startup no longer waits on macOS's Downloads prompt, and AI roto's Find no longer looks inside Documents.</li>
-<li>Movie helper processes end when their render ends.</li>
-<li>The Viewer bar no longer overlaps itself at narrow widths: the HDR chip shrinks to its icon.</li>
-<li>Checked menu items show their tick in the Viewer's Output menu and in the Viewer bar's row menus.</li>
-<li>Aji's lens line reads No lens when there is no lens character, and None comes first in the lens picker.</li>
-<li>Groups exported as .nk scripts keep Map Defocus and Edge Wrap masks and Prerender settings, and an Inverse Switch comes back as it was.</li>
-<li>Render node tasks wait for the Writes they depend on.</li>
-<li>Roto's Delete and Cut refuse a selection that holds locked items, instead of changing them.</li>
-<li>Kiri's solid foreground keeps green that isn't the leading channel.</li>
-<li>ScanlineRender2's Passes tab and a light's Shadows section no longer overlap their hints.</li>
-<li>SmartMerge's top row shortens its words in a narrow panel instead of cutting them.</li>
-<li>An autosave no longer releases held inputs.</li>
-<li>The Node Graph's hover cards follow rewiring, Undo and Redo.</li>
-<li>Show input in face review and the Matte panel finds the docked Node Graph.</li>
-<li>Cut import reads OTIO files whose image sequences don't say what to do about missing frames, such as the studio's dailies lists.</li>
-<li>Text Design's Insert code opens even when its input can't be read, such as an offline plate. The file's cards then say the value is unavailable.</li>
-<li>Closing a Viewer while playback fills its cache can no longer crash Kento.</li>
-<li>Opening a panel after a comp's Viewers have closed no longer crashes Kento.</li>
-<li>A Roto point picked in one comp no longer stops L from playing another comp.</li>
-<li>Closed HeatHaze, Levels and Color Curves panels no longer report errors when their node changes.</li>
-</ul></details>
-<details><summary>1.0.22 (build 7433) &nbsp; Nov 26, 2026</summary><h3>New</h3>
-<ul>
-<li>Color Transform is a new node that converts the picture from one color space to another, with the gamut and the gamma chosen separately. What for sets both pairs for the common cases (camera log in, a review conversion, an sRGB graphic, a camera-log round trip), Guess from the file reads the Read above it, the swap icon turns the conversion around, and a line under it says whether it can be undone. Its tone mapping and gamut compression choices are shown but not in Kento yet.</li>
-<li>One color space picker everywhere: the Read's color space button, the Write's purpose, Show settings, the proof sheet and every color space control open the same picker, with search (old names too), families and the file's suggestion.</li>
-<li>Aji is a new film look node: looks worked out from the current frame, a lens picker, detail by size (fine, mid, coarse), a skin mask, projection wear (gate weave, dust, hairs, scratches), False Color for exposure and Export LUT. Its presets are the same files the Aji plugin reads. A new Aji leaves the picture as it is until you pick a look; None, first among the looks, takes it back to clean, and the lens picker's None takes the lens off. Printer lights read in points or stops.</li>
-<li>Roto tools follow the Roto whose panel is open, whatever the Viewer shows. Viewing a node further down, the shapes follow the moves between (a Tracker's match move, a Transform, a CornerPin, a Reformat): the outline sits on the matte you see, and what you draw lands in the Roto's own pixels. A warp between them is named in the Roto row.</li>
-<li>Tracking you can watch: Tracker, CameraTracker, PlanarTracker and face tracking run off the interface, and the Viewer follows the run frame by frame while the rest of Kento stays responsive.</li>
-<li>CameraTracker uses a matte wired into its mask input, so moving foregrounds can be left out of the solve.</li>
-<li>Reset to default everywhere: double-click a slider's handle or a control's label, or right-click and choose Reset to default. Each reset is one undo.</li>
-<li>The Viewer's Output button starts and stops a clean picture on a second display; its arrow opens the settings: which display, framing (Fit, Follow Viewer, 1:1 pixels), color, and guides and overlays. The feed keeps pace with its display.</li>
-<li>A motion blur button beside Working resolution turns on a faster motion blur preview for that Viewer. With Full motion blur on a still frame checked, the full blur comes back a second after you stop.</li>
-<li>Stock Grain and Grain Synth: the two grain nodes have their own names and presets. Stock Grain has the classic film stocks; Grain Synth has film formats, camera noise at a chosen ISO, a light grain for generated plates and named test grains, and Match a scan reads a grain table. Film Lab's grain look uses the same presets.</li>
-<li>A node waiting for an input (a plate, a matte, a depth pass) passes its main input through instead of failing: Properties says "Waiting for Plate" with what to connect, and its tile has a small amber clock.</li>
-<li>Edit mode keeps each clip's history: hover a step in History to preview its timing on the clip, and click to go back to it. Keep Clip History is in Settings > Node Graph.</li>
-<li>Transition... is in Edit > Node, beside Swap A and B and Precomp selected.</li>
-<li>Edit mode's segment comps are cached through checked Render Queue previews, and an embedded segment comp can become a shot file of its own.</li>
-<li>The Blender link carries more: static Gaussian splats as point clouds (Blender 5.3 and newer), sun, point and spot lights, classic materials, and the film-back width for camera solves. The Render node renders frames in Blender, with Cycles or EEVEE, from its own controls.</li>
-<li>DNG camera raw sequences read as footage.</li>
-<li>Matte correction is a guided panel: strokes and regions on a frame, a seed check before solving, previews, and Review and Output tabs with the job's details.</li>
-<li>Display setups: save the window and panel arrangement for a set of displays by name, and bring it back; a missing display keeps its place until you choose otherwise.</li>
-<li>Report a problem can record a voice note, and a pasted picture goes on the report.</li>
-<li>Viewer > Compare lists every compare mode and the B input, and the Viewer's bars no longer cut their controls off when narrow.</li>
-<li>File windows fit their screen, and wide columns scroll sideways.</li>
-<li>Kitsu can be read through an optional connector, turned on in Settings.</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>Pasting a picture into Report a problem, with Cmd+V or the Paste a picture button, crashed Kento. It no longer does.</li>
-<li>Quitting while the comp was computing, playing or tracking could hang. Quit now ends in a few seconds.</li>
-<li>DepthGenerator no longer reports a reader error before its depth files exist.</li>
-<li>HighlightRebuild says so when its Profile is off, and finds a sun only a few pixels wide.</li>
-<li>To ACEScg's Guess from the file also reads the generator from the file's path.</li>
-<li>The Assistant's answers are legible again.</li>
-<li>Roto's tool palette, Paint's rail and the Annotation tools draw inside the Metal Viewer again.</li>
-<li>The clean output's pixels stay steady after a fractional pan.</li>
-<li>A tracked point can be dragged again after a run.</li>
-<li>Script opens and load errors are reported in Kento's own sheet, and the log no longer fills with a warning at every pointer move.</li>
-</ul></details>
-<details><summary>1.0.21 (build 7092) &nbsp; Nov 25, 2026</summary><h3>New</h3>
-<ul>
-<li>Text Design is a new text node with its own panel: type, place and style text over the picture, with presets, drawn by Kento's own text renderer. Dragging a frame corner resizes it, and text that runs past the frame is clipped to it.</li>
-<li>PlateDetail has a Split view and a generated-base view, so you can see the base the detail is rebuilt over. It refuses a pass whose framing doesn't match the plate before resizing anything, and says why.</li>
-<li>Projection has a guided tracked camera move: a path through the setup that follows the shot's camera, with the pair of Projection nodes drawn as one compact card on the graph that you can reverse.</li>
-<li>ProofSheet has Check everything: one click refreshes the live samples and sends every available check to the Render Queue. Start queue runs them. Everything is the default test set, with Quick, Before delivery and Custom beside it.</li>
-<li>ProofSheet's Tech check runs as sampled jobs in the Render Queue, each reading a shot's first, middle and last frames. Color checks show their evidence: the plate Reads, the delivery Write, and the source comp or Asobi contact sheet a clip came from. Intended keeps a color difference you meant, with its reason, saved with the sheet.</li>
-<li>The Library gets more places and setups. Media shows Library locations and folders, and a selection of nodes can be saved there from the graph as a setup, with its animation and its nested nodes, then moved to another machine with its dependencies copied.</li>
-<li>Encryptomatte can make a new layer: choose New layer... at the bottom of the Layer menu, name it, and press Create layer. The name is checked, and the change is one undo. With Matte Name on auto, the name follows the matte source through Dots and group inputs.</li>
-<li>Edit mode has picture controls on each clip in Properties, such as crop with a feathered edge, that stay with the clip when you move or ripple it.</li>
-<li>Edit mode has retime choices for a clip: how in-between frames are made, including fractional frame blending, so a slowed clip can blend neighbors instead of repeating them.</li>
-<li>Edit mode plays sound above 0 dB: a boost on a clip or track is heard in playback and in movie mixes, and the Sound level fields and sliders stay in step after Undo.</li>
-<li>CameraTracker can track and solve backward through a custom range, in Kento's solver and in Blender's, and checks that a retained lens model still fits before using it. Its Viewer toggles and hidden selection stay in step.</li>
-<li>CameraTracker can apply its lens and a Blender setup from the node, and Blender is the solver when it's found (Automatic), with Kento's solver otherwise. Settings remembers the Blender setup, and the Assistant's optional Blender link says honestly whether it's connected.</li>
-<li>Lens imports Lensfun poly3 and poly5 fisheye calibrations.</li>
-<li>Axis3 reads FBX local transform animation. ModelBuilder edits stored objects without loss, and its position key and wheel steps are fixed.</li>
-<li>PointCloudGenerator shows a point cloud rebuilt from a known camera pair in the 3D Viewer, with a limit on matching attempts.</li>
-<li>ScanlineRender2 has Automatic, On and Off lighting, visible-side controls for which faces to draw, and square sampling.</li>
-<li>Tab holds a chain: hold Option on a chosen node to preview a local filter chain, review it and insert it as ordinary editable nodes.</li>
-<li>Despill's new nodes start on Limit to max, which caps the strongest screen channel by the larger of the other two and shifts skin tones least. Saved comps keep the method they use.</li>
-<li>Screen keyers rebuild the color of 4:2:0 movies (H.264, HEVC) before keying, so their edges key cleaner; ProRes 422 and other 4:2:2 footage can turn it on per node.</li>
-<li>File windows show a folder's contents in the same window: a summary of what a folder holds, and its direct subfolders.</li>
-<li>The Roto panel explains a refused point deletion (a shape keeps three points, a stroke two) in a notice by the node, and a keyed stroke's Move opens its Transform controls.</li>
-<li>Gizmos imported from .nk run their Python buttons, including nested ones, and bound their sample counts and proxy expressions.</li>
-<li>The Assistant keeps a local journal of the suggestions you took and turned down.</li>
-<li>Tracker can analyze faces on your Mac: choose a range (the comp, the input or your own) and an analysis size, run it as a background job, then review each face's landmarks and contours in the Viewer, correct them over a range with falloff, fill gaps with their own segments, and send reviewed keys to a Tracker or Roto.</li>
-<li>Edit mode inserts gaps into a Cut's tracks, filled with nothing, a slug, a color or a text slate, with ripple and one undo.</li>
-<li>A cut you import is reviewed before its Cut nodes are made: shot names follow a pattern you set with chips, and a notice by each event repairs a name that doesn't match.</li>
-<li>Conform keeps hand joins per take, so a plate's pull plan shows where takes meet.</li>
-<li>References in Media: stills, movies and PDFs sit in a bin without being changed, with color-managed thumbnails, and open in Quick Look from Media or from a reference card in the Node Graph.</li>
-<li>Render samples camera, lens, lights and moving geometry separately across the shutter for motion blur, and evaluates a scene at its own frame offset.</li>
-<li>Splats carry their projections through scenes: an image projected onto splats renders in an ordinary Render, and Splat Project shows its sources, visibility and held timing.</li>
-<li>Highlight Rebuild has an editable intensity profile for its cores.</li>
-<li>Matte corrections are kept in portable nodes that hold each corrected frame.</li>
-<li>Prerender can send to named studio locations and checks what it wrote by reading it back.</li>
-<li>The Shot panel shows queued dailies on its versions.</li>
-<li>A phone used as a live camera shows its incoming poses, with connection controls per comp.</li>
-<li>The Viewer can send a clean picture to a second display: Viewer &gt; Output feed... (or Output on the Viewer bar) shows the Viewer's image full screen on the display you choose, with no interface and no cursor, in Rec.709 (the comp's own ACES or OCIO setup), and keeps drawing while you work in other apps. Asobi Live can stream it to a client session.</li>
-</ul>
-<h3>Improved</h3>
-<ul>
-<li>Kento's own nodes no longer show text boxes where a choice or a control belongs. Encryptomatte's matte name is a menu of the layer's matte names with New name...; MatteCorrect's matte channel a menu of the matte input's channels; Profile's frame range two frame fields with Comp range; AddTimeCode's start a timecode field that refuses a timecode the rate can't have and says why; FrameRepair's bad frames show as chips, a run of frames as one; Paint's Saku job, Isolate's matte folder and CreateLUT's graded pattern have Browse. ToACEScg's view menu lists the default display's views before a display is chosen.</li>
-<li>Movie Writes stream their frames straight to Apple's encoders instead of writing and rereading a TIFF for each frame, and keep a Cut's sound; a failed write leaves the previous movie in place.</li>
-<li>Renders and reopened comps no longer pile up in memory: closed comps' nodes are released and the Viewer's stored frames are returned. Two-hour soaks of repeated show comps on a 16 GB Mac mini stayed level, where 1.0.20 grew past 20 GB and crashed.</li>
-<li>Heavy comps are much faster on an ordinary Mac. On a 16 GB Mac mini, RAI_010 frames take about 6 seconds, down from about 20, and the comp opens in about 4 seconds, down from 15. BOU_030 now renders where 1.0.20 crashed, and LAU_010 is 20% faster using 200 MB less.</li>
-<li>Large frames use less memory to render: float and half planes are returned from shared storage, blurs and expansions skip channels nothing reads, and perspective warps are built a row at a time.</li>
-<li>Headless renders share the app's cache settings, so a render from the command line behaves as it does in the app.</li>
-<li>Isolate's edge work scales with the Viewer's resolution, so it stays quick at 1:2.</li>
-<li>PixelKernel's notice names the first error line and opens the kernel from the failure notice.</li>
-<li>Defocus says when it renders its full kernel, and imported quality settings are kept.</li>
-<li>Projection explains an image hold and protects a linked frame field from being typed over. Its EXR layers stay in order and can be chosen one at a time.</li>
-<li>Edit &gt; Node has the Connect commands.</li>
-<li>Alembic exports keep the scene's exact frames, and a cut exported as an EDL logs the clips whose speed ramp went out at its average speed.</li>
-<li>Long curve names stay inside the key-properties popovers. Imported CameraShake keeps the shape of its nonlinear knobs.</li>
-<li>Cryptomatte picks stay distinct across a complete manifest.</li>
-<li>The Temporal toolbar works with an imported cut and keeps Media visible.</li>
-<li>Edit mode plays proxies while playing and shows full resolution when paused.</li>
-<li>ProofSheet's brightness check flags a shot a full stop away from the rest (half a stop on Strict), measured on real sequences so ordinary changes of light aren't called odd, and a ProofSheet made from a cut keeps its frame picks in source time.</li>
-<li>Alembic exports keep a camera's animated focus distance and f-stop.</li>
-<li>ProofSheet's color-space check reads each file's own color tag, so an EXR tagged sRGB but read as linear is flagged.</li>
-<li>A show's plate pull paths are edited with token chips and a preview of the paths they make.</li>
-<li>Inference refreshes its cached results when you change or reload a model.</li>
-<li>Movies play much faster: Kento keeps one decoder open per movie instead of starting one for each frame, and stepping the playhead no longer throws away the frame being made ahead. A UHD ProRes clip plays in real time on a Mac Studio once cached, and about 15 fps on a first pass on a Mac mini.</li>
-<li>The Timeline's green line of cached frames shows again on every comp, a little brighter so it reads at a glance.</li>
-<li>The Viewer output feed shows the frame the Viewer already has, playing or paused, so it never sits on "Waiting for the picture". Its picture goes to the display untouched (the display's own color profile, as a clean feed should), Start and Stop show whether it's running, and its sheet takes clicks at once.</li>
-<li>The Viewer node's Settings tab: stereo and the input process node are menus, and its labels fit.</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>A movie Write with timecode (ProRes, H.264, HEVC) failed in 1.0.20; it now writes and returns.</li>
-<li>Opening a Read's color evidence on a movie still or a sibling shot no longer crashes.</li>
-<li>A wire dropped on a ProofSheet tile fills the gap and undoes in one step.</li>
-<li>ProofSheet's findings and evidence expire when an upstream time or file changes, instead of showing a stale result.</li>
-<li>A Cut's retime keeps its fast extent without declared media bounds, and available source handles are kept for the last fractional samples.</li>
-<li>A .nk's color space names survive the round trip.</li>
-<li>Encryptomatte's auto names follow a renamed or reconnected source after you save and reopen.</li>
-<li>Roto's notice cards mark an alert with a full amber outline instead of a bar down one side.</li>
-<li>Known Lens solve tracks match what Undistort expects.</li>
-<li>An unfinished Paint stroke is canceled when the Viewer loses focus, instead of being left half drawn.</li>
-<li>Levels' box pick clears its marks at once.</li>
-<li>Frame ranges with seven-digit frame numbers keep their subframes.</li>
-<li>A crash when clicking during playback (Python freed interface objects on a background thread) is fixed: that cleanup now happens on the interface's own thread.</li>
-<li>Writing a stereo pair, or a deep image, works again after the movie engine joined every Write.</li>
-<li>The file browser lists folders holding files named like face-0.png, instead of failing.</li>
-</ul></details>
-<details><summary>1.0.20 (build 5487) &nbsp; Nov 21, 2026</summary><h3>New</h3>
-<ul>
-<li>Kento &gt; Seat... is one window for this Mac's seat: whether it's active, who it's for and until when, a code to activate with, and Move to another Mac, which frees the seat here and gives you its code to type on the other Mac. An owner or admin also sees Studio seats beside it: every seat, issuing, extending, moving and revoking. After a code works, the window says so and closes by itself.</li>
-<li>Your own Macs don't ask for a code. On the studio network, a Mac picks up a seat issued to you (by your email or your name) by itself, and another account's home on the same Mac uses the seat already there.</li>
-<li>The Mac that holds the studio's license key is always licensed, offline and with no seat, and can issue and manage seats from Kento or from the command line even if every seat is lost. The first time, macOS asks whether Kento may use the key: choose Always Allow.</li>
-<li>Cuts come into Kento as a Cut node: File &gt; Import &gt; Cut... reads OTIO, AAF, Final Cut Pro 7 XML or EDLs (one per track), making or reusing a Read for each source, with an EDL whose frame rate is unclear asked about on a card instead of guessed. Edit mode shows the cut's tracks in order and edits them (trims, rolls, slips, cuts, speed, reverse, freeze), each change one undo, and the cut plays each source at its own frames. File &gt; Export writes the cut as OTIO or as an EDL per track.</li>
-<li>Settings &gt; Color &gt; Your screens lists each display with its color space, refresh rate, how far above SDR white it can show in HDR (now and at most) and its preset, marking the one Kento's window is on.</li>
-<li>Highlight Rebuild has a Fully blown cores section: where all three channels clip, it rebuilds a smooth dome of light, its peak set in stops, instead of a flat white patch. Off by default.</li>
-</ul>
-<h3>Improved</h3>
-<ul>
-<li>Kento's first window fills the screen it opens on, instead of opening small. After that it opens as you left it.</li>
-<li>A double-click on a Kento window's title bar zooms it to fill the screen and back again, as in other Mac apps, or minimizes it if that's your Mac's setting.</li>
-<li>Working resolution is kept per Mac: a comp opened on a laptop and on a workstation each uses that machine's own choice, and Settings &gt; Speed and memory names the Mac its suggestion is for.</li>
-<li>A cut's speed ramps are read as curves from Final Cut Pro 7 XML and AAF as well as Resolve, so plates pulled for a ramped shot hold every source frame the ramp uses, with handles scaled to the speed at each end. Pulling at the ramp's average speed could miss 29 to 105 frames on real ramps.</li>
-<li>More of the Viewer draws in Metal: the corner note, a render's "nothing rendered" line and the guides and safe areas, with smooth edges as before.</li>
-<li>Kento's .nk import was checked against the 40 nodes the studio's own scripts use most: all 35 with a reference so far match within their limits.</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>The wipe's mix square couldn't be dragged with the mouse. It now follows the pointer along its bar, even well off it, one undo a drag.</li>
-<li>The guides' rack handle lost its drag as soon as the pointer left it. It now holds until you let go.</li>
-<li>A cut brought in at its timecode (frame 86400 on) sat off the edge of Edit mode's timeline, with the playhead left on the comp's old frames. Edit mode now frames the cut's frames and the playhead moves onto it.</li>
-<li>Cmd+Return opens a group in its own Node Graph tab in the docked layout again.</li>
-<li>Fixes from the Windows and Mac test runs: render farm frame order, saved mattes' paths, and update retries.</li>
-</ul></details>
-<details><summary>1.0.19 (build 5388) &nbsp; Nov 20, 2026</summary><h3>New</h3>
-<ul>
-<li>The Viewer draws with Metal on the Mac. The whole frame goes to the graphics card at once (a 4K frame in about 10 ms), its color through OpenColorIO's own Metal shader, and handles, guides and the pixel readout stay locked to the picture as you pan and zoom. On an XDR display, an HDR view (for example P3-D65 ST2084 1000 nits) shows highlights brighter than the interface's white, with detail in them. Settings &gt; Viewer and playback &gt; "draw the Viewer with Metal" turns it off, back to OpenGL. Compare, wipes and a region of interest still draw with OpenGL for now.</li>
-<li>The Viewer's colors are managed by macOS for the display you're on, so the picture looks the same on an XDR display in any preset, Apple's new CMF 2026 presets and the reference modes alike. Before, an sRGB picture looked oversaturated on a P3 display.</li>
-<li>Edit mode's tracks move up and down: drag a track header, or use Move track up and Move track down on its right-click menu (Shift+Cmd+Up and Down). A higher track is on top in the picture, as in Resolve, and each move is one undo.</li>
-<li>The Dope Sheet panel is now called Temporal, with its modes Dope Sheet, Footage and Edit. Saved layouts open as before.</li>
-</ul>
-<h3>Improved</h3>
-<ul>
-<li>Kento gives memory back. When it's quiet, behind another app, or macOS is short of memory, its caches shrink and the first click puts them back; it rests while the render queue renders, and an AI model's process (about 4 GB for depth) is let go when it's idle. Kept frames are held at half precision, so twice as many fit, while the pixel readout still shows full values. On a Mac Studio, Kento now works at about 18 GB and rests at 6 to 8, where it used to sit at 26 GB idle; on a 16 GB Mac mini it works at about 8 GB and rests at 6.</li>
-<li>The Node Graph draws big comps faster: tiles and wires off screen are skipped (POP_040 at full size: 12 ms a frame instead of 32), and zoomed out it pans from one picture of the graph (5 ms instead of 96).</li>
-<li>About 20 fixes and checks from the Windows and Mac test runs, among them Isolate's records kept across platforms, numeric fields' precision, and render farm ordering.</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>Kento could crash opening a comp on a Retina MacBook Pro when a node's error card appeared while the Viewer was drawing. The card now shows a moment later instead.</li>
-</ul></details>
-<details><summary>1.0.18 (build 5191) &nbsp; Nov 19, 2026</summary><h3>New</h3>
-<ul>
-<li>Panels you arrange as you work. Drag any panel's tab and a cross lights over the pane under the pointer: let go on the middle to join it as a tab, on an arrow to split the pane, or on the targets at the window's edges to dock it along a whole edge. Let go outside the window and the panel floats, and floating windows take other panels too, so several can float together; <b>Dock</b> puts them back. Every pane's title bar has a collapse arrow: the pane folds to a slim rail on its nearest window edge, its panels named on it, and a click on a name brings it back in its own place and size (or press <b>⇧Space</b> over a pane, and over the rail). <b>Space</b> still fills the window with a panel. Each workspace keeps your arrangement as you work, and <b>Window > Workspaces > Reset this workspace</b> puts Kento's back. The Viewer, Node Graph and Curve Editor float alone, each in a window of its own. Layouts you saved before open as docks.</li>
-<li>Connecting nodes far apart in the Node Graph. Click a port (without dragging) and a new wire stays on the pointer, with a label naming what you hold, while you scroll, zoom, pan, frame or find; click an input to connect it, or a node's body for its free input (a short menu asks when a Merge's B and A are both free). Shift-click connects and keeps the wire, Esc or a click on empty ground drops it. A wire you drag or carry near the graph's edge slides the graph that way. <b>J</b> connects the selection, the node picked last taking the others in the order you picked them, and right-clicking a port lists the comp's nodes to connect it to, found as you type (<b>⇧J</b> for the selected node's input). Each connection is one undo, and loops are refused with the usual card. Change the keys in Settings > Keyboard.</li>
-<li>The Dope Sheet's side columns fold out of the way, in every mode. A chevron at the top of each column folds it to a slim rail with its name written up it: the names in Keys and Footage, and in Edit mode <b>Media</b>, Media's <b>Sources</b> column and the track headers. Click the rail to bring the column back at the width it had (the names and Media can also be dragged out of the rail to a new width), or press <b>\</b> to fold or open the column under the pointer (change the key in Settings > Keyboard). Keys and Footage keep their own names' fold and width, and Kento remembers every column's fold and width in its settings, so the Dope Sheet opens as you left it. <b>⇧⌘M</b> still hides Media altogether. The fold slides for a moment, unless the system's Reduce motion is on.</li>
-<li>Named links: a <b>Send</b> under a plate, a camera or anything used all over a big comp, and <b>Receives</b> anywhere else carry its picture with no wire drawn across the graph. Right-click a node's output (or choose <b>Edit > Node > Send from here</b>) to make a Send; a new Receive asks which Send by name from a menu. Each tile shows the link's name; selecting one outlines its partners with a faint dashed line to each, and <b>Go to linked node</b> (⌥J) jumps between them. Renaming a Send keeps its Receives linked; deleting it leaves its Receives saying <b>no sender</b>, with <b>Choose a Send...</b> to fix it. They carry 3D scenes and cameras too, cost nothing to render, and are saved in .ko and .nk files.</li>
-</ul>
-<h3>Improved</h3>
-<ul>
-<li>Kento gives memory back to your other apps. Left quiet for 15 seconds, it hands back the memory its render engine kept for reuse; left alone for 5 minutes, or a minute behind another app, its caches shrink to 1 GB each until your next click or key; when macOS runs short of memory it shrinks them at once. Its hash cache is also half the size it was, with no loss of speed. On a Mac Studio after the same work on two 4K show comps, Kento held 8.6 to 12.6 GB instead of about 20. The limits will keep changing as we measure on smaller Macs (Settings > Speed and memory).</li>
-<li>Playing a comp while its playback cache fills is faster: Kento no longer reads the next frames' files ahead while it plays (the playback cache works those frames out itself, and each frame change waited for the read ahead it cancelled). A 4K show comp on a 16 GB Mac mini: 0.5 to 0.8 frames a second.</li>
-<li>Playing a comp whose picture carries other layers (mattes, passes, depth) beside its colors: the playback cache now works out only the channels the Viewer shows, so it fills about twice as fast on a 16 GB Mac mini and nearly three times as fast on a larger Mac at full size (a 4K show comp: 0.23 to about 0.5 frames a second on the mini, 0.19 to 0.55 at full size), and plays from the cache two to three times as fast, with the same pictures.</li>
-<li>Nuke comps that use the link add-on (anchor and wired nodes, often called Stamps) open with each anchor as a Send and each wired node as a Receive, named for the anchor's title, with the same picture; the import says how many links were made, and a saved .nk holds Kento's own Send and Receive groups.</li>
-</ul>
-<h3>Fixed</h3>
-<ul>
-<li>Render now starts the render on this Mac too (it queued the frames and waited). A render node sends the image files back to the Mac that sent the job.</li>
-<li>Kento no longer crashes as it quits. After its last window closed, tearing down what the session still held could crash the app on its way out; Kento now finishes its work (settings, starting values, the remote door) and ends cleanly.</li>
-<li>Kento's remote control can run a menu command that needs its comp's window (Kento > Quit failed before).</li>
-<li>Python scripts that sample a picture (and Kento's own tools that read a pixel) no longer freeze Kento on comps whose nodes run Python expressions, such as the studio's keyed comps.</li>
-<li>Comps numbered from eight-digit frames (timecode numbering, 86400000 on): Perspective's line sets show and go to their real frame numbers, and a retime node left at its default frame range no longer stops the comp's range moving to eight digits.</li>
-<li>Option and an arrow key nudge the points picked in the Viewer (a panel's corners and handles, Roto, GridWarp and SplineWarp points) with the pointer over the Viewer. Before, the Viewer took them as Option-Right and Option-Left, jumping to the next or previous key; with nothing picked they still do.</li>
-<li>A key with a black clean plate (IBKGizmoV3 over a plate with no screen) no longer fills the picture with NaN pixels, which a following blur spread; it keeps the color with full alpha, as NukeX does.</li>
-<li>Optimize lists a faster compatibility swap only when it saves a quarter of the time of what it replaces, as its measuring decides, so every card says what the swap does to the picture (a marginal one was listed with nothing said).</li>
-</ul></details>
-</body></html>
-]]></description>
-            <enclosure url="https://review.byautonomy.com/download/kento/Kento-1.0.25.8382.zip" length="608219160" type="application/octet-stream" sparkle:edSignature="+AaFV1xy5e5T5l8ehkukymlPqI7yoouDmaR7EJLVK7o4GoySYcFM3Q9UFq9z+8mutO7jgBwhzm5RLCxSuUDeBg=="/>
-            <sparkle:deltas>
-                <enclosure url="https://review.byautonomy.com/download/kento/Kento8382-8283.delta" sparkle:deltaFrom="8283" length="5471394" type="application/octet-stream" sparkle:edSignature="9SZV/cYLggGrhGHlVgX92muymMHsHx2RnODSHX1TEhBnp6GDeAX/G34f0/gAe7aqNJg1Qe/Fu/zaMAWEhisKBw=="/>
-                <enclosure url="https://review.byautonomy.com/download/kento/Kento8382-7988.delta" sparkle:deltaFrom="7988" length="15088038" type="application/octet-stream" sparkle:edSignature="JSPxjY8liubK3mxDo2lKeDLukJQDYMy1m95VYWMfOAOGbc8KAMrWBMdNlI2NYt1vqLCgukZwbhS8nCRumtr0BQ=="/>
-                <enclosure url="https://review.byautonomy.com/download/kento/Kento8382-7433.delta" sparkle:deltaFrom="7433" length="30397794" type="application/octet-stream" sparkle:edSignature="lvXhJUuoreUaCOxtCktgiG9TrgHWvgDvEGZw2IyBkNwXFKktvrMxwzAybepl9RmG7gmbq9iRjtBunIjz8SjKDA=="/>
             </sparkle:deltas>
         </item>
     </channel>
